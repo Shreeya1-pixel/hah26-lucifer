@@ -705,7 +705,9 @@ function renderPeopleBoard(meeting) {
   }
   const groups = {};
   for (const t of meeting.tasks) {
-    const key = t.owner_name?.trim() || "Unassigned";
+    const rawOwner = (t.owner_name || "").trim();
+    const vagueOwner = !rawOwner || /^(someone|somebody|anyone|anybody|unassigned|tbd|unknown)$/i.test(rawOwner);
+    const key = vagueOwner ? "Unassigned" : rawOwner;
     if (!groups[key]) groups[key] = { email: t.owner_email || "", tasks: [] };
     groups[key].tasks.push(t);
     if (t.owner_email) groups[key].email = t.owner_email;

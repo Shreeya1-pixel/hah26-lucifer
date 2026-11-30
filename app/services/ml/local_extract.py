@@ -20,6 +20,7 @@ from app.services.extract import (
     COMMIT_MARKERS,
     apply_unclear_flags,
     collapse_final_decisions,
+    is_vague_owner,
     resolve_email,
 )
 from app.services.members import members
@@ -119,20 +120,26 @@ _DEADLINE_PAT = re.compile(
 
 
 def tag_spans(text: str) -> dict[str, Any]:
-    """NER-style span tags for owner + deadline without a hosted model."""
+    """NER-style span tags for owner + deadline without a hosted model.
+
+    Search names in the *body* after the speaker prefix so
+    ``Amit: Assign this to someone`` never invents Amit/Priya as owner.
+    """
     owner = None
     owner_span = None
-    for name in _name_gazetteer():
-        m = re.search(rf"\b{re.escape(name)}\b", text, flags=re.I)
-        if m:
-            owner = name
-            owner_span = (m.start(), m.end())
-            break
-    # first-person → speaker if "Name: I'll..."
     sm = re.match(
         r"^(?P<speaker>[A-Za-z\u0600-\u06FF\u0900-\u097F][\w\u0600-\u06FF\u0900-\u097F]*)\s*:\s*",
         text,
     )
+    body_start = sm.end() if sm else 0
+    body = text[body_start:]
+    for name in _name_gazetteer():
+        m = re.search(rf"\b{re.escape(name)}\b", body, flags=re.I)
+        if m:
+            owner = name
+            owner_span = (body_start + m.start(), body_start + m.end())
+            break
+    # first-person → speaker if "Name: I'll..."
     if sm and re.search(r"(?i)\b(i'?ll|i will|let me|سأ)\b", text):
         owner = sm.group("speaker")
         owner_span = (sm.start("speaker"), sm.end("speaker"))
@@ -150,6 +157,13 @@ def tag_spans(text: str) -> dict[str, Any]:
         "deadline": deadline,
         "deadline_span": deadline_span,
     }
+
+
+_VAGUE_ASSIGN = re.compile(
+    r"(?i)assign(?:ed)?(?: this)? to\s+(someone|somebody|anyone|anybody)\b|"
+    r"\b(someone|somebody|anyone|anybody)\s+should\b|"
+    r"\bthe team\s+(will|should|can)\b"
+)
 
 
 def extract_local_ml(transcript: str) -> ExtractResult:
@@ -206,6 +220,26 @@ def extract_local_ml(transcript: str) -> ExtractResult:
             r"(?i)\b(i'?ll|i will|let me|سأ|سوف|сделаю)\b", body_probe or ""
         ):
             continue
+        # Facilitator summaries naming people are not new owned commitments
+        if re.search(r"(?i)clear split|owns the deck|owns outreach|owns landing", body_probe or ""):
+            continue
+
+        # Vague assign: always surface as UNCLEAR — never invent speaker/gazetteer owner
+        if _VAGUE_ASSIGN.search(body_probe or ""):
+            title = body_probe.strip()
+            if len(title) > 200:
+                title = title[:200]
+            t = ExtractedTask(
+                title=title,
+                owner_name="someone",
+                owner_email="",
+                deadline=None,
+                source_quote=ln,
+                confidence=0.4,
+                evidence={"engine": "local-ml-lora", "vague_assign": True},
+            )
+            candidates.append(apply_unclear_flags(t))
+            continue
 
         detail = commitment_score_detailed(ln)
         score = float(detail["commitment_proba"])
@@ -250,7 +284,7 @@ def extract_local_ml(transcript: str) -> ExtractResult:
 
         helper = "outreach" if re.search(r"(?i)vendor|outreach|contact\s+\d+", title + " " + ln) else ""
         conf = max(score, 0.55 if has_marker else 0.4)
-        if spans["owner"] and spans["deadline"]:
+        if spans["owner"] and spans["deadline"] and not is_vague_owner(owner):
             conf = max(conf, 0.78)
 
         t = ExtractedTask(

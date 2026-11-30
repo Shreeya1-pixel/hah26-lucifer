@@ -1321,39 +1321,42 @@ def _run_demo_core(db: Session, *, require_slack: bool = False, lang: str = "hi_
     m = db.get(Meeting, m.id)
     steps.append({"step": "extract", "ok": True, "tasks": len(m.tasks)})
 
-    # Ensure every execution task has a named person (demo clarity)
-    named = list(cfg["named"])
-    name_i = 0
+    # Fill emails for *already-named* owners. Never invent a person for UNCLEAR /
+    # vague "someone" lines — that contradicts "UNCLEAR > fake certainty".
+    from app.services.extract import is_vague_owner
+
     out_name, out_email = cfg["outreach_owner"]
+    emails = {
+        "priya": "priya@startup.example",
+        "amit": "amit@startup.example",
+        "sara": "sara@startup.example",
+        "layla": "layla@startup.example",
+        "omar": "omar@startup.example",
+        "noah": "noah@startup.example",
+        "aisha": "aisha@startup.example",
+    }
     for t in m.tasks:
         fields = [x for x in t.unclear_fields.split(",") if x]
-        if t.helper_type == "outreach":
+        vague = ("owner" in fields) or is_vague_owner(t.owner_name or "")
+        if vague:
+            # Keep visible as Unassigned / someone — human must assign later
+            if not t.owner_name or is_vague_owner(t.owner_name):
+                t.owner_name = t.owner_name or "someone"
+            t.owner_email = ""
+            if "owner" not in fields:
+                fields.append("owner")
+        elif t.helper_type == "outreach" and not is_vague_owner(t.owner_name or ""):
+            # Real outreach commitment → demo outreach owner (Amit)
             t.owner_name = out_name
             t.owner_email = out_email
-            if "owner" in fields:
-                fields.remove("owner")
-        elif "owner" in fields or not t.owner_name:
-            owner_name, owner_email = named[name_i % len(named)]
-            name_i += 1
-            t.owner_name = owner_name
-            t.owner_email = owner_email
-            if "owner" in fields:
-                fields.remove("owner")
         elif t.owner_name and not t.owner_email:
             key = t.owner_name.strip().lower().split()[0]
-            emails = {
-                "priya": "priya@startup.example",
-                "amit": "amit@startup.example",
-                "sara": "sara@startup.example",
-                "layla": "layla@startup.example",
-                "omar": "omar@startup.example",
-                "noah": "noah@startup.example",
-            }
             t.owner_email = emails.get(key, f"{key}@startup.example")
-        if "deadline" in fields:
+        # Only auto-fill deadline when owner is already clear (approve path)
+        if "deadline" in fields and not vague:
             t.deadline = datetime.utcnow().replace(hour=17, minute=0, second=0, microsecond=0)
             fields.remove("deadline")
-        t.unclear_fields = ",".join(fields)
+        t.unclear_fields = ",".join(sorted(set(fields)))
     db.commit()
 
     ownership = [
@@ -1389,6 +1392,9 @@ def _run_demo_core(db: Session, *, require_slack: bool = False, lang: str = "hi_
     m = db.get(Meeting, m.id)
     slip = None
     for i, t in enumerate(m.tasks):
+        # Never theatrical-accept UNCLEAR / vague-owner rows — leave for human
+        if t.unclear_fields.strip() or is_vague_owner(t.owner_name or ""):
+            continue
         t.status = "accepted"
         if t.helper_type == "outreach" or (slip is None and i == 0):
             slip = t
@@ -1401,6 +1407,8 @@ def _run_demo_core(db: Session, *, require_slack: bool = False, lang: str = "hi_
         steps.append({"step": "nudge_escalate", "ok": True, "task_id": slip.id, "status": slip.status})
 
     for t in m.tasks:
+        if t.unclear_fields.strip() or is_vague_owner(t.owner_name or ""):
+            continue
         if t.id != (slip.id if slip else -1) and t.status == "accepted":
             t.status = "done"
             break
@@ -1409,70 +1417,85 @@ def _run_demo_core(db: Session, *, require_slack: bool = False, lang: str = "hi_
     rec = recap_svc.build_recap(db, m.id, correlation_id=corr)
     steps.append({"step": "recap", "ok": True, "text": rec.text[:240]})
 
-    ot = next((t for t in m.tasks if t.helper_type == "outreach"), m.tasks[0])
-    ot.owner_name = out_name
-    ot.owner_email = out_email
-    ot.helper_type = "outreach"
-    db.commit()
-    drafts = outreach_svc.draft_from_csv_file(db, ot, SAMPLE / "vendors.csv", correlation_id=corr)
-    outreach_svc.approve_drafts(db, ot.id, correlation_id=corr)
-    sent = outreach_svc.send_approved(db, ot.id, correlation_id=corr)
-    # Simulate replies across channels
-    gmail = [d for d in drafts if (d.channel or "gmail") == "gmail"]
-    linkedin = [d for d in drafts if d.channel == "linkedin"]
-    instagram = [d for d in drafts if d.channel == "instagram"]
-    if gmail:
-        outreach_svc.mark_reply(db, gmail[0].id, "Gmail: Happy to chat next week.")
-    if linkedin:
-        outreach_svc.mark_reply(db, linkedin[0].id, "LinkedIn: Send more info.")
-    if instagram:
-        outreach_svc.mark_reply(db, instagram[0].id, "Instagram: DM received — interested.")
-    prog = outreach_svc.progress(db, ot.id)
-    steps.append(
-        {
-            "step": "outreach_mass",
-            "ok": True,
-            "owner": out_name,
-            "sent": sent,
-            "channels": ["gmail", "linkedin", "instagram"],
-            "progress": prog.model_dump(),
-            "drafts": [outreach_svc.draft_to_dict(d) for d in outreach_svc.list_drafts(db, ot.id)],
-        }
+    ot = next(
+        (
+            t
+            for t in m.tasks
+            if t.helper_type == "outreach"
+            and not t.unclear_fields.strip()
+            and not is_vague_owner(t.owner_name or "")
+        ),
+        None,
     )
-
-    if require_slack:
-        by = prog.by_channel or {}
-        slack_client.notify_slack(
-            db,
-            to_email="demo@followthrough.local",
-            subject="FollowThrough DEMO complete",
-            body=(
-                f"*Demo finished* · meeting `{m.id}` · lang `{key}`\n"
-                f"*People split:* " + ", ".join(f"{o['owner_name']} → {o['title'][:40]}" for o in ownership[:4]) + "\n"
-                f"*Mass outreach ({out_name}):* Gmail {by.get('gmail', {}).get('sent', 0) + by.get('gmail', {}).get('replied', 0)}"
-                f" · LinkedIn {by.get('linkedin', {}).get('sent', 0) + by.get('linkedin', {}).get('replied', 0)}"
-                f" · Instagram {by.get('instagram', {}).get('sent', 0) + by.get('instagram', {}).get('replied', 0)}\n"
-                f"_correlation `{corr}`_"
-            ),
-            force_channel=True,
+    drafts = []
+    sent = 0
+    prog = None
+    if ot is not None:
+        ot.owner_name = out_name
+        ot.owner_email = out_email
+        ot.helper_type = "outreach"
+        db.commit()
+        drafts = outreach_svc.draft_from_csv_file(db, ot, SAMPLE / "vendors.csv", correlation_id=corr)
+        outreach_svc.approve_drafts(db, ot.id, correlation_id=corr)
+        sent = outreach_svc.send_approved(db, ot.id, correlation_id=corr)
+        # Simulate replies across channels
+        gmail = [d for d in drafts if (d.channel or "gmail") == "gmail"]
+        linkedin = [d for d in drafts if d.channel == "linkedin"]
+        instagram = [d for d in drafts if d.channel == "instagram"]
+        if gmail:
+            outreach_svc.mark_reply(db, gmail[0].id, "Gmail: Happy to chat next week.")
+        if linkedin:
+            outreach_svc.mark_reply(db, linkedin[0].id, "LinkedIn: Send more info.")
+        if instagram:
+            outreach_svc.mark_reply(db, instagram[0].id, "Instagram: DM received — interested.")
+        prog = outreach_svc.progress(db, ot.id)
+        steps.append(
+            {
+                "step": "outreach_mass",
+                "ok": True,
+                "owner": out_name,
+                "sent": sent,
+                "channels": ["gmail", "linkedin", "instagram"],
+                "progress": prog.model_dump(),
+                "drafts": [outreach_svc.draft_to_dict(d) for d in outreach_svc.list_drafts(db, ot.id)],
+            }
         )
 
-    # Chat note that outreach blast went out
-    chat_svc.add_message(
-        db,
-        m.id,
-        kind="outreach",
-        body=(
-            f"Outreach update for {out_name} — mass send done\n"
-            f"Gmail {prog.by_channel.get('gmail', {}).get('total', 0)} · "
-            f"LinkedIn {prog.by_channel.get('linkedin', {}).get('total', 0)} · "
-            f"Instagram {prog.by_channel.get('instagram', {}).get('total', 0)}"
-        ),
-        from_name="FollowThrough",
-        to_name=out_name,
-        to_email=out_email,
-        task_id=ot.id,
-    )
+        if require_slack:
+            by = prog.by_channel or {}
+            slack_client.notify_slack(
+                db,
+                to_email="demo@followthrough.local",
+                subject="FollowThrough DEMO complete",
+                body=(
+                    f"*Demo finished* · meeting `{m.id}` · lang `{key}`\n"
+                    f"*People split:* "
+                    + ", ".join(f"{o['owner_name']} → {o['title'][:40]}" for o in ownership[:4])
+                    + "\n"
+                    f"*Mass outreach ({out_name}):* Gmail {by.get('gmail', {}).get('sent', 0) + by.get('gmail', {}).get('replied', 0)}"
+                    f" · LinkedIn {by.get('linkedin', {}).get('sent', 0) + by.get('linkedin', {}).get('replied', 0)}"
+                    f" · Instagram {by.get('instagram', {}).get('sent', 0) + by.get('instagram', {}).get('replied', 0)}\n"
+                    f"_correlation `{corr}`_"
+                ),
+                force_channel=True,
+            )
+
+        # Chat note that outreach blast went out
+        chat_svc.add_message(
+            db,
+            m.id,
+            kind="outreach",
+            body=(
+                f"Outreach update for {out_name} — mass send done\n"
+                f"Gmail {prog.by_channel.get('gmail', {}).get('total', 0)} · "
+                f"LinkedIn {prog.by_channel.get('linkedin', {}).get('total', 0)} · "
+                f"Instagram {prog.by_channel.get('instagram', {}).get('total', 0)}"
+            ),
+            from_name="FollowThrough",
+            to_name=out_name,
+            to_email=out_email,
+            task_id=ot.id,
+        )
 
     return {
         "correlation_id": corr,
@@ -1480,8 +1503,8 @@ def _run_demo_core(db: Session, *, require_slack: bool = False, lang: str = "hi_
         "lang": key,
         "steps": steps,
         "ownership": ownership,
-        "outreach_task_id": ot.id,
-        "outreach": prog.model_dump(),
+        "outreach_task_id": ot.id if ot is not None else None,
+        "outreach": prog.model_dump() if prog is not None else {},
         "chat": chat_svc.list_messages(db, m.id),
         "people": chat_svc.people_from_meeting(db, m.id),
         "helpers": list_helpers(),

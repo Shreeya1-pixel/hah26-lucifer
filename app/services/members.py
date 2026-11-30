@@ -105,8 +105,11 @@ def display_roster() -> list[dict[str, str]]:
 def org_flowchart(tasks: list[dict[str, Any]] | None = None) -> dict[str, Any]:
     """Meeting → teams → people (+ task objects with id for admin edit)."""
     by_person: dict[str, list[dict[str, Any]]] = {}
+    vague = {"someone", "somebody", "anyone", "anybody", "unassigned", "tbd", "unknown", ""}
     for t in tasks or []:
         owner = (t.get("owner_name") or "Unassigned").strip() or "Unassigned"
+        if owner.lower() in vague:
+            owner = "Unassigned"
         by_person.setdefault(owner, []).append(
             {
                 "id": t.get("id"),
@@ -144,7 +147,7 @@ def org_flowchart(tasks: list[dict[str, Any]] | None = None) -> dict[str, Any]:
     orphans = [
         {"name": n, "team": "Unassigned", "role": "", "tasks": ts, "task_count": len(ts)}
         for n, ts in by_person.items()
-        if n not in known and n != "Unassigned"
+        if n not in known
     ]
     return {
         "root": "Meeting",

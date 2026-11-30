@@ -223,8 +223,10 @@ Source: [`ml/reports/trust_metrics.json`](ml/reports/trust_metrics.json)
 
 | Metric | Value |
 |---|---|
-| Invention rate (named owner on non-gold / wrong owner w/o UNCLEAR) | **0.28** |
+| Invention rate (named owner on a predicted task that was **not** a gold task) | **0.28** |
 | UNCLEAR-correctness (vague gold marked UNCLEAR / someone) | **1.00** (1/1 gold vague items in corpus set) |
+
+**What 0.28 means:** on the fixed corpus, 28% of model predictions with a *named* owner were extras (not in gold). Mitigation: mark fuzzy lines **UNCLEAR**, and a human **approves every send** — we do not silently invent owners in the demo path.
 
 ### Multilingual fixtures
 EN · HI+EN · AR · RU+EN under `sample_data/meeting_*.txt` · `pytest -q` → **165** tests.

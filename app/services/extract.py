@@ -297,13 +297,11 @@ def extract_deterministic(transcript: str) -> ExtractResult:
             continue
         if re.fullmatch(r"(?i)haan,? confirmed\.?", body):
             continue
-        # Pure "assign to someone / start soon" with no task noun — wait for the concrete line
-        if re.match(r"(?i)assign(?:ed)?(?: this)? to someone\b", body) and not re.search(
-            r"(?i)vendor|deck|page|report|dashboard|outreach", body
-        ):
-            continue
         # Narrator restating someone else's final decision — skip (owner line follows)
         if re.search(r"(?i)final decision:\s*[A-Z][a-z]+\s+will", body) and not fp:
+            continue
+        # Facilitator summaries naming people are not new owned commitments
+        if re.search(r"(?i)clear split|owns the deck|owns outreach|owns landing", body):
             continue
 
         deadline = None
@@ -317,7 +315,7 @@ def extract_deterministic(transcript: str) -> ExtractResult:
         om = re.search(r"(?i)assign(?:ed)?(?: this)? to ([^.!?]+)", body)
         if om:
             owner = om.group(1).strip()
-        if re.search(r"(?i)someone should", body):
+        if re.search(r"(?i)someone should|assign(?:ed)?(?: this)? to\s+(someone|somebody|anyone|anybody)\b", body):
             owner = "someone"
 
         title = commit_span
