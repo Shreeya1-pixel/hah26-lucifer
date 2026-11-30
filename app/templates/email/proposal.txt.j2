@@ -1,0 +1,21 @@
+Subject: Proposal: {{ name }}{% if audience %} for {{ audience | lower_first }}{% endif %}
+
+Dear {{ recipient }},
+
+I'm {{ sender }}, writing on behalf of the {{ name }} team with a proposal we'd like to run{% if audience %} with {{ audience | lower_first }}{% endif %}.
+
+The problem: {{ problem | lower_first }}.
+
+Our proposal: {{ solution | lower_first }}.
+{% if features %}
+How it would work:
+{% for f in features %}  • {{ f }}
+{% endfor %}{% endif %}{% if benefits %}
+Expected benefits:
+{% for b in benefits %}  • {{ b }}
+{% endfor %}{% endif %}
+We would welcome the chance to discuss this with you and to agree on the next steps{% if deadline %} before {{ deadline }}{% endif %}.
+
+Kind regards,
+{{ sender }}
+{{ name }} team

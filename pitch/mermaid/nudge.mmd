@@ -1,0 +1,18 @@
+sequenceDiagram
+  participant M as Meeting
+  participant AI as FollowThrough AI
+  participant H as Approver
+  participant O as Owner
+  participant S as Slack
+  M->>AI: transcript / notes
+  AI->>H: draft tasks + owners
+  H->>AI: approve
+  AI->>S: assign task
+  S->>O: you own this
+  loop until done
+    AI->>O: nudge
+    alt still stuck
+      AI->>H: escalate
+    end
+  end
+  AI->>H: weekly recap

@@ -1,0 +1,18 @@
+{
+  "theme": "dark",
+  "themeVariables": {
+    "primaryColor": "#8B0000",
+    "primaryTextColor": "#F5F5F5",
+    "primaryBorderColor": "#E10600",
+    "lineColor": "#E10600",
+    "secondaryColor": "#1A1A1A",
+    "tertiaryColor": "#0A0A0A",
+    "background": "#0A0A0A",
+    "mainBkg": "#1A1A1A",
+    "nodeBorder": "#E10600",
+    "clusterBkg": "#121212",
+    "titleColor": "#F5F5F5",
+    "edgeLabelBackground": "#0A0A0A",
+    "fontFamily": "Arial"
+  }
+}

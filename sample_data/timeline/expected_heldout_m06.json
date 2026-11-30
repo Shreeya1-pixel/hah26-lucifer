@@ -1,0 +1,5 @@
+[
+  {"id": "h06_news", "title_contains": "newsletter", "owner_name": "Zara"},
+  {"id": "h06_risk", "title_contains": "vendor risk", "owner_name": "Ken"},
+  {"id": "h06_walk", "title_contains": "walkthrough", "owner_name": "Mira"}
+]

@@ -1,0 +1,18 @@
+# Fake bilingual standup — Russian + English code-switch
+# Named owners: Anya (deck), Igor (outreach), Lena (site), Noah (organiser)
+
+Noah: Quick sync — bilingual OK. Who owns the pitch deck?
+Anya: Я сделаю pitch deck к пятнице. I'll send the pitch deck by Friday.
+Igor: Wait — earlier someone said Lena. Final decision: Anya will send the pitch deck by Friday.
+Anya: Confirmed. Я отправлю pitch deck by Friday.
+
+Noah: Vendor outreach across Gmail / LinkedIn / Instagram?
+Igor: Я возьму vendor outreach. I'll contact 80 vendors by next week.
+
+Lena: Landing page?
+Lena: Я обновлю landing page к среде. I'll update the landing page by Wednesday.
+
+Noah: Analytics — кто-то должен посмотреть soon.
+[DECISION] someone | look at analytics | soon | Noah: Analytics — кто-то должен посмотреть soon.
+
+Noah: Clear split — Anya = deck, Igor = outreach, Lena = landing. Done.

@@ -1,0 +1,16 @@
+Subject: Follow-up{% if name %}: {{ name }}{% endif %}
+
+Hi {{ recipient }},
+
+Thanks for the discussion. Recapping what we agreed:
+{% if decisions %}
+Decisions:
+{% for d in decisions %}  • {{ d }}
+{% endfor %}{% endif %}{% if tasks %}
+Action items:
+{% for t in tasks %}  • {{ t.owner }} — {{ t.title }}{% if t.deadline %} (due {{ t.deadline }}){% endif %}
+{% endfor %}{% endif %}
+Please reply if anything above is wrong.
+
+Best,
+{{ sender }}

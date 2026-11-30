@@ -1,0 +1,146 @@
+{#- FollowThrough website base. Sections render ONLY when their data exists. -#}
+{%- macro nav_links(sections) -%}
+  {%- for s in sections if s in present and s not in ("hero", "cta") -%}
+  <li><a href="#{{ s }}">{{ labels[s] }}</a></li>
+  {%- endfor -%}
+{%- endmacro -%}
+<!DOCTYPE html>
+<html lang="{{ lang or 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="generator" content="FollowThrough website generator · template {{ template_id }} · v{{ version }}">
+  <meta name="description" content="{{ meta_description }}">
+  <title>{{ name }}{% if tagline %} — {{ tagline }}{% endif %}</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="layout-{{ layout }} theme-{{ theme }}">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">{{ name[:1] }}</span>{{ name }}</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>{{ nav_links(sections) }}</ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+  {%- for s in sections if s in present %}
+    {%- if s == "hero" %}
+    <section id="top" class="hero hero-{{ layout }}">
+      <div class="wrap hero-inner">
+        <div class="hero-copy reveal">
+          {% if audience %}<p class="eyebrow">For {{ audience | lower_first }}</p>{% endif %}
+          <h1>{{ name }}</h1>
+          {% if tagline %}<p class="lead">{{ tagline }}</p>{% elif solution %}<p class="lead">{{ solution }}</p>{% endif %}
+          <div class="hero-actions">
+            {% if primary_anchor %}<a class="btn btn-primary" href="#{{ primary_anchor }}">{{ cta_label }}</a>{% endif %}
+            {% if contact_email %}<a class="btn btn-ghost" href="mailto:{{ contact_email }}">Contact us</a>{% endif %}
+          </div>
+        </div>
+        {% if features %}
+        <ul class="hero-points reveal" aria-label="Highlights">
+          {% for f in features[:3] %}<li><span class="tick" aria-hidden="true">✓</span>{{ f }}</li>{% endfor %}
+        </ul>
+        {% endif %}
+      </div>
+    </section>
+    {%- elif s == "about" %}
+    <section id="about" class="section">
+      <div class="wrap narrow reveal">
+        <h2>{{ labels.about }}</h2>
+        {% if solution %}<p class="big"><strong>{{ name }}</strong> — {{ solution | lower_first }}{% if audience %}, built for {{ audience | lower_first }}{% endif %}.</p>{% endif %}
+        {% if problem and "problem" not in sections %}<p>{{ problem }}.</p>{% endif %}
+      </div>
+    </section>
+    {%- elif s == "problem" %}
+    <section id="problem" class="section alt">
+      <div class="wrap narrow reveal">
+        <h2>{{ labels.problem }}</h2>
+        <p class="big">{{ problem }}.</p>
+        {% if metrics %}<ul class="stats">{% for m in metrics %}<li>{{ m }}</li>{% endfor %}</ul>{% endif %}
+      </div>
+    </section>
+    {%- elif s == "features" %}
+    <section id="features" class="section">
+      <div class="wrap reveal">
+        <h2>{{ labels.features }}</h2>
+        <ol class="{{ 'steps' if feature_style == 'steps' else 'cards' }}">
+          {% for f in features %}<li class="card"><span class="num" aria-hidden="true">{{ loop.index }}</span><h3>{{ f }}</h3></li>{% endfor %}
+        </ol>
+      </div>
+    </section>
+    {%- elif s == "audience" %}
+    <section id="audience" class="section alt">
+      <div class="wrap narrow reveal">
+        <h2>{{ labels.audience }}</h2>
+        <p class="big">{{ audience }}.</p>
+      </div>
+    </section>
+    {%- elif s == "benefits" %}
+    <section id="benefits" class="section">
+      <div class="wrap reveal">
+        <h2>{{ labels.benefits }}</h2>
+        <ul class="checklist">{% for b in benefits %}<li>{{ b }}</li>{% endfor %}</ul>
+      </div>
+    </section>
+    {%- elif s == "details" %}
+    <section id="details" class="section alt">
+      <div class="wrap reveal">
+        <h2>{{ labels.details }}</h2>
+        <dl class="facts">
+          {% if event_date %}<div><dt>When</dt><dd>{{ event_date }}</dd></div>{% endif %}
+          {% if location %}<div><dt>Where</dt><dd>{{ location }}</dd></div>{% endif %}
+          {% if audience %}<div><dt>Who</dt><dd>{{ audience }}</dd></div>{% endif %}
+        </dl>
+      </div>
+    </section>
+    {%- elif s == "schedule" %}
+    <section id="schedule" class="section">
+      <div class="wrap narrow reveal">
+        <h2>{{ labels.schedule }}</h2>
+        <ol class="timeline">{% for m in timeline %}<li><strong>{{ m.milestone }}</strong><span>{{ m.when }}</span></li>{% endfor %}</ol>
+      </div>
+    </section>
+    {%- elif s == "pricing" %}
+    <section id="pricing" class="section alt">
+      <div class="wrap narrow reveal">
+        <h2>{{ labels.pricing }}</h2>
+        <p class="big">{{ pricing }}</p>
+      </div>
+    </section>
+    {%- elif s == "faq" %}
+    <section id="faq" class="section">
+      <div class="wrap narrow reveal">
+        <h2>{{ labels.faq }}</h2>
+        {% for q in faq %}<details class="faq"><summary>{{ q.q }}</summary><p>{{ q.a }}</p></details>{% endfor %}
+      </div>
+    </section>
+    {%- elif s == "contact" %}
+    <section id="contact" class="section alt">
+      <div class="wrap narrow reveal">
+        <h2>{{ labels.contact }}</h2>
+        <p>Email us at <a href="mailto:{{ contact_email }}">{{ contact_email }}</a>.</p>
+      </div>
+    </section>
+    {%- elif s == "cta" %}
+    <section class="cta-band">
+      <div class="wrap cta-inner reveal">
+        <h2>{{ cta_heading }}</h2>
+        {% if contact_email %}<a class="btn btn-light" href="mailto:{{ contact_email }}">Get in touch</a>
+        {% elif primary_anchor %}<a class="btn btn-light" href="#{{ primary_anchor }}">{{ cta_label }}</a>{% endif %}
+      </div>
+    </section>
+    {%- endif %}
+  {%- endfor %}
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>© <span data-year></span> {{ name }}</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

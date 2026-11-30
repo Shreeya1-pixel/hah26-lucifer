@@ -1,0 +1,18 @@
+# Fake English standup — tested with deterministic extractor
+# Named owners: Jordan (organiser), Casey, Riley, Morgan
+
+Jordan: Quick wrap. Who owns the investor update?
+Casey: I'll send the investor update by Friday.
+Riley: Wait — earlier Casey said Morgan would do it. Final decision: Casey will send the investor update by Friday.
+Casey: Confirmed. I'll send the investor update by Friday.
+
+Jordan: Security review for the new API.
+Morgan: I'll finish the security review by next week.
+
+Riley: Landing page A/B test?
+Riley: I'll set up the landing page A/B test by tomorrow.
+
+Jordan: Also — someone should clean up the backlog soon.
+[DECISION] someone | clean up the backlog | soon | Jordan: Also — someone should clean up the backlog soon.
+
+Jordan: Great. Casey = investor update, Morgan = security, Riley = A/B test. Done.

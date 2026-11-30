@@ -1,0 +1,70 @@
+[
+  {
+    "id": "ar_long_marketing_campaign",
+    "title_contains": "تسويق",
+    "owner_name": "Aisha",
+    "deadline_not_unclear": true,
+    "final_decision": true,
+    "note": "Aisha leads marketing campaign + social; end of week"
+  },
+  {
+    "id": "ar_long_email_automation",
+    "title_contains": "email automation",
+    "owner_name": "Layla",
+    "deadline_not_unclear": true,
+    "final_decision": true,
+    "note": "Layla owns email automation / outreach list by Thursday"
+  },
+  {
+    "id": "ar_long_partner_emails",
+    "title_contains": "partner",
+    "owner_name": "Omar",
+    "deadline_not_unclear": true,
+    "note": "Omar sends partner emails before Friday"
+  },
+  {
+    "id": "ar_long_website",
+    "title_contains": "AICMT",
+    "owner_name": "Amit",
+    "deadline_not_unclear": true,
+    "final_decision": true,
+    "note": "Amit builds AICMT green website / landing page (primary website owner)"
+  },
+  {
+    "id": "ar_long_deploy_github",
+    "title_contains": "GitHub",
+    "owner_name": "Rahul",
+    "deadline_not_unclear": true,
+    "note": "Rahul deploy locally + share GitHub on Slack"
+  },
+  {
+    "id": "ar_long_review",
+    "title_contains": "مراجعة",
+    "owner_name": "Sara",
+    "deadline_not_unclear": true,
+    "note": "Sara reviews website / landing page before internal launch"
+  },
+  {
+    "id": "ar_long_pitch",
+    "title_contains": "pitch",
+    "owner_name": "Priya",
+    "deadline_not_unclear": true,
+    "final_decision": true,
+    "note": "Priya prepares pitch deck / PPT from tech progress by Friday"
+  },
+  {
+    "id": "ar_long_vendor",
+    "title_contains": "vendor",
+    "owner_name": "Youssef",
+    "helper_type": "outreach",
+    "deadline_not_unclear": true,
+    "note": "Youssef vendor outreach contacts before next week"
+  },
+  {
+    "id": "ar_long_schedule",
+    "title_contains": "sync",
+    "owner_name": "Fatima",
+    "deadline_not_unclear": true,
+    "note": "Fatima schedules next sync / follow-ups tomorrow"
+  }
+]

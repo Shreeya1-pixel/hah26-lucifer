@@ -1,0 +1,12 @@
+{"id": "ppt_business_strategy", "theme": "corporate",
+ "slides": [
+  {"layout": "title", "title": "{name}", "fields": ["name", "tagline"], "priority": 1, "required": true},
+  {"layout": "bullets", "title": "Strategic objectives", "fields": ["objectives"], "priority": 2, "required": true},
+  {"layout": "statement", "title": "Situation", "fields": ["problem"], "priority": 3},
+  {"layout": "statement", "title": "Strategy", "fields": ["solution"], "priority": 4},
+  {"layout": "two_column", "title": "Customers & value", "fields": ["audience", "benefits"], "priority": 5},
+  {"layout": "metrics_chart", "title": "Key metrics", "fields": ["metrics"], "priority": 6},
+  {"layout": "bullets", "title": "Implementation", "fields": ["implementation"], "priority": 7},
+  {"layout": "timeline_table", "title": "Timeline", "fields": ["timeline"], "priority": 8},
+  {"layout": "next_steps", "title": "Owners & next steps", "fields": ["tasks"], "priority": 9}
+ ]}

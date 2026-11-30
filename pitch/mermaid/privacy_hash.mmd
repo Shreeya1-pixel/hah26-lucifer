@@ -1,0 +1,14 @@
+flowchart LR
+  A[You record<br/>on YOUR tools] --> B[Upload audio/video<br/>or paste notes]
+  B --> C[SHA-256 hash]
+  C --> D[Hash chain entry<br/>prev + file hash]
+  D --> E[Extract tasks]
+  E --> F[Optional: delete<br/>raw file]
+  F --> G[Keep hash proof<br/>+ approved tasks]
+  style A fill:#1A1A1A,stroke:#E10600,color:#F5F5F5
+  style B fill:#1A1A1A,stroke:#E10600,color:#F5F5F5
+  style C fill:#8B0000,stroke:#E10600,color:#F5F5F5
+  style D fill:#8B0000,stroke:#E10600,color:#F5F5F5
+  style E fill:#1A1A1A,stroke:#E10600,color:#F5F5F5
+  style F fill:#1A1A1A,stroke:#E10600,color:#F5F5F5
+  style G fill:#1A1A1A,stroke:#E10600,color:#F5F5F5

@@ -1,0 +1,27 @@
+# GreenLoop Labs — M01 Kickoff (EN) · ~4 min corpus recording
+# Held 2026-10-28 · sequence 1 of pilot
+
+Noah: Welcome everyone to the GreenLoop Labs pilot kickoff. We have consent on the recording. Today we lock owners for investor updates, security review, experiments, and backlog hygiene so FollowThrough can split work to Marketing, Tech, and Ops.
+
+Noah: First topic — who owns the investor update for the campus sustainability round?
+Casey: I'll send the investor update by Friday. I'll include traction, AICMT green milestones, and the Dubai Bangalore footprint.
+Riley: Earlier we floated Morgan, but final decision: Casey owns the investor update by Friday. Casey, please confirm.
+Casey: Confirmed. I'll send the investor update by Friday with the metrics pack.
+
+Noah: Security review for the campus API and partner portal?
+Morgan: I'll finish the security review by next week. Scope covers auth, vendor webhooks, and the staging AICMT site.
+Noah: Good. Morgan owns security review by next week. Escalate if blockers appear.
+
+Noah: Landing page experiment for the green campus campaign?
+Riley: I'll set up the landing page A/B test by tomorrow. Variant A is impact stats, variant B is student stories.
+Noah: Riley owns landing page A/B by tomorrow. Share results in the next sync.
+
+Noah: Backlog hygiene — someone should clean up the backlog soon so Ops can schedule follow-ups.
+[DECISION] Jordan | clean up the backlog | soon | Noah: Also — someone should clean up the backlog soon.
+Jordan: I'll clean up the backlog this week and tag stale items for Fatima.
+
+Noah: Recap. Casey equals investor update. Morgan equals security. Riley equals A/B test. Jordan equals backlog. FollowThrough will nudge owners on Slack and keep an audit trail. Any objections?
+Casey: No objections.
+Morgan: Ready.
+Riley: Ready.
+Noah: Closing M01. Thank you GreenLoop team.

@@ -1,0 +1,17 @@
+# GreenLoop Labs — M04 Mid-sprint follow-up · ~4 min · slip recovery + PPT
+# Held 2026-11-19 · sequence 4
+
+Noah: Recovery sync. Sara's Hindi copy slipped last week. We need a rewrite, vendor re-send, staging URL, board recap PDF, and Friday agenda. Consent on.
+
+Sara: I'll rewrite the Hindi website copy by Wednesday. Confirmed. No more slip.
+Youssef: I'll re-send the vendor outreach batch by Thursday with Layla's drip snippets.
+Rahul: I'll publish the AICMT staging URL by tomorrow and share with Sara and Amit.
+Priya: I'll prepare the board recap PDF and progress PPT by Friday from Tech and Marketing statuses.
+Noah: And I'll confirm Friday all-hands agenda today.
+
+Noah: FollowThrough already nudged Sara once. If ignored again, escalate. After distribute, FollowThrough should suggest a PPT deck on Slack and ask Priya for revisions.
+Sara: Understood.
+Youssef: Ready.
+Rahul: Ready.
+Priya: Ready — happy to revise the suggested PPT.
+Noah: Close M04. Thanks GreenLoop.

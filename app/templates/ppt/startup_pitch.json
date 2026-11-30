@@ -1,0 +1,13 @@
+{"id": "ppt_startup_pitch", "theme": "bold",
+ "slides": [
+  {"layout": "title", "title": "{name}", "fields": ["name", "tagline"], "priority": 1, "required": true},
+  {"layout": "statement", "title": "The problem", "fields": ["problem"], "priority": 2, "required": true},
+  {"layout": "statement", "title": "Our solution", "fields": ["solution"], "priority": 3, "required": true},
+  {"layout": "cards", "title": "How it works", "fields": ["features"], "priority": 4},
+  {"layout": "two_column", "title": "Who it's for", "fields": ["audience", "benefits"], "priority": 5},
+  {"layout": "metrics_chart", "title": "Evidence", "fields": ["metrics"], "priority": 7},
+  {"layout": "bullets", "title": "Business model", "fields": ["pricing"], "priority": 8},
+  {"layout": "timeline_table", "title": "Roadmap", "fields": ["timeline"], "priority": 6},
+  {"layout": "next_steps", "title": "Team & next steps", "fields": ["tasks"], "priority": 9},
+  {"layout": "closing", "title": "{name}", "fields": ["name", "tagline", "contact_email"], "priority": 10}
+ ]}

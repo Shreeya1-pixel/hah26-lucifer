@@ -1,0 +1,147 @@
+# Fake ~10-minute Arabic (MSA) + English code-switch — GREEN campus / EcoLoop sustainability sync
+# Product vibe: AICMT green greenhouse / green market campus website
+# Participants: Noah (organiser), Aisha, Layla, Omar, Sara, Rahul, Amit, Priya, Fatima, Youssef
+#
+# Clear ownership for extractor:
+#   Aisha  → marketing campaign + social (Marketing lead)
+#   Layla  → email automation / outreach list
+#   Omar   → partner emails (Marketing)
+#   Amit   → build AICMT green website (primary website owner)
+#   Rahul  → deploy locally + share GitHub
+#   Sara   → review website / landing page (Tech lead)
+#   Priya  → pitch deck / PPT from tech progress
+#   Youssef → vendor outreach contacts (Sales)
+#   Fatima → schedule follow-ups / next sync (Ops)
+
+Noah: مرحباً بالجميع. لنبدأ اجتماع التخطيط لمنتج الحرم الأخضر — EcoLoop و AICMT greenhouse vibe.
+Noah: الهدف اليوم: تقسيم العمل بوضوح بين Marketing و Tech و Product و Sales و Ops.
+
+Aisha: جاهزة. فريق التسويق معي: ليلى وعمر.
+Sara: الفريق التقني حاضر — أنا وراهول وأميت.
+Priya: أنا من Product، سأتابع الـ pitch deck.
+Fatima: Ops جاهزة لجدولة المتابعات.
+Youssef: Sales — outreach للبائعين والموردين.
+
+Noah: ممتاز. لنبدأ بالتسويق. من يقود الحملة؟
+Aisha: سأقود حملة التسويق والحضور على social للمنتج الأخضر بحلول نهاية الأسبوع.
+Noah: Confirmed — Aisha owns the marketing campaign and social.
+[DECISION] Aisha | قيادة حملة التسويق و social | نهاية الأسبوع | Aisha: سأقود حملة التسويق والحضور على social للمنتج الأخضر بحلول نهاية الأسبوع.
+
+Layla: وماذا عن قوائم التواصل؟
+Aisha: ليلى، هل يمكنك تولي الـ email automation؟
+Layla: نعم. سأعدّ نظام email automation وقائمة outreach للحملة بحلول يوم الخميس.
+Noah: Great — Layla owns email automation and the outreach list.
+[DECISION] Layla | email automation وقائمة outreach | يوم الخميس | Layla: سأعدّ نظام email automation وقائمة outreach للحملة بحلول يوم الخميس.
+
+Omar: وأنا؟ يمكنني المساعدة في رسائل الشركاء.
+Aisha: عمر، خذ partner emails — تواصل مع الشركاء المحتملين للحرم الأخضر.
+Omar: حسناً. سأرسل partner emails للشركاء المهتمين بالاستدامة قبل يوم الجمعة.
+[DECISION] Omar | إرسال partner emails للشركاء | قبل يوم الجمعة | Omar: سأرسل partner emails للشركاء المهتمين بالاستدامة قبل يوم الجمعة.
+
+Noah: رائع. الآن الجانب التقني — الموقع الأخضر AICMT.
+Sara: نحتاج landing page تعكس طابع greenhouse و green market.
+Amit: سأبني موقع AICMT الأخضر — الـ website والـ landing page — كـ deliverable أساسي للـ demo.
+Noah: Amit builds the green website. Primary website owner.
+[DECISION] Amit | بناء موقع AICMT الأخضر / landing page | للـ demo | Amit: سأبني موقع AICMT الأخضر — الـ website والـ landing page — كـ deliverable أساسي للـ demo.
+
+Rahul: وأنا أتولى النشر محلياً؟
+Sara: نعم يا راهول. Deploy locally وشارك رابط GitHub مع الفريق.
+Rahul: سأنشر الموقع محلياً وأشارك مستودع GitHub على Slack بعد انتهاء أميت من البناء.
+[DECISION] Rahul | deploy locally ومشاركة GitHub | بعد البناء | Rahul: سأنشر الموقع محلياً وأشارك مستودع GitHub على Slack بعد انتهاء أميت من البناء.
+
+Sara: وأنا كمراجعة تقنية — سأراجع الـ website والـ landing page قبل الإطلاق الداخلي.
+Noah: Sara reviews. Tech lead sign-off.
+[DECISION] Sara | مراجعة website و landing page | قبل الإطلاق الداخلي | Sara: سأراجع الـ website والـ landing page قبل الإطلاق الداخلي.
+
+Priya: بعد تقدم التقنية، أحتاج ملخصاً للـ pitch.
+Noah: Priya، هل تحضّرين الـ pitch deck؟
+Priya: نعم. سأعدّ pitch deck / PPT يلخّص تقدم الفريق التقني على موقع AICMT بحلول يوم الجمعة.
+[DECISION] Priya | إعداد pitch deck / PPT من تقدم التقنية | يوم الجمعة | Priya: سأعدّ pitch deck / PPT يلخّص تقدم الفريق التقني على موقع AICMT بحلول يوم الجمعة.
+
+Youssef: ماذا عن الموردين والبائعين للحرم الأخضر؟
+Noah: يوسف، outreach للـ vendors — نحتاج جهات اتصال.
+Youssef: سأتواصل مع الموردين وأجمع vendor outreach contacts للمنتجات المستدامة قبل الأسبوع القادم.
+[DECISION] Youssef | vendor outreach contacts | قبل الأسبوع القادم | Youssef: سأتواصل مع الموردين وأجمع vendor outreach contacts للمنتجات المستدامة قبل الأسبوع القادم.
+
+Fatima: ومن ينسّق المتابعة؟
+Noah: فاطمة، Ops — جدولة الـ follow-ups والـ sync القادم.
+Fatima: سأحدّد موعد الـ sync القادم وأرسل دعوات المتابعة على Slack غداً.
+[DECISION] Fatima | جدولة sync القادم والمتابعات | غداً | Fatima: سأحدّد موعد الـ sync القادم وأرسل دعوات المتابعة على Slack غداً.
+
+Noah: لنراجع بسرعة حتى لا يختلط الأمر.
+Aisha: ملخص التسويق: أنا أقود الـ campaign و social؛ ليلى تعمل email automation؛ عمر يرسل partner emails.
+Layla: Confirmed — email automation والـ outreach list عندي يوم الخميس.
+Omar: Partner emails عندي قبل الجمعة.
+
+Sara: ملخص التقنية: أميت يبني موقع AICMT الأخضر؛ راهول يعمل deploy locally ويشارك GitHub؛ أنا أراجع.
+Amit: Website ownership عندي — greenhouse / green market vibe على الـ landing page.
+Rahul: Local deploy + GitHub link على Slack بعد البناء.
+Sara: Review قبل الإطلاق الداخلي — مفهوم.
+
+Priya: الـ pitch PPT يعتمد على تقدم أميت وراهول — سألخّصه في الـ deck يوم الجمعة.
+Youssef: Vendor outreach contacts عندي قبل الأسبوع القادم.
+Fatima: Next sync invitation غداً على Slack.
+
+Noah: هل هناك تداخل بين ليلى ويوسف في الـ outreach؟
+Aisha: لا — ليلى تعمل automation للقائمة التسويقية؛ يوسف يتواصل مع vendors مباشرة.
+Youssef: صحيح. Outreach list للتسويق عند ليلى؛ contacts البائعين عندي.
+Layla: وأنا أربط القائمة بأتمتة البريد فقط — لا أتواصل مع الموردين.
+
+Noah: ممتاز. سؤال عن الجدول الزمني للموقع.
+Amit: سأنهي الـ landing page الأساسية هذا الأسبوع حتى يتمكن راهول من الـ deploy.
+Rahul: إذا انتهى أميت، أنشر محلياً في نفس اليوم وأضع رابط GitHub في القناة.
+Sara: أعطوني نصف يوم للمراجعة بعد الـ deploy.
+
+Priya: هل يمكنني الحصول على لقطات شاشة من الموقع للـ PPT؟
+Amit: نعم، بعد الـ deploy سأرسل screenshots على Slack لبريا.
+Priya: شكراً — سأدرجها في ملخص التقدم التقني داخل الـ pitch deck.
+
+Omar: هل نذكر الشركاء في الحملة الاجتماعية أيضاً؟
+Aisha: نعم، بعد أن يرسل عمر الـ partner emails سأضمّن الإشارات في الـ social campaign.
+Omar: سأنسّق معك على Slack بعد إرسال الرسائل.
+
+Fatima: هل نحتاج غرفة اجتماع للـ sync القادم أم كافٍ على Slack؟
+Noah: Slack huddle يكفي هذه المرة. فاطمة، ضعي الوقت في الدعوة.
+Fatima: حسناً — سأحدّد موعداً غداً وأضيف الجميع.
+
+Youssef: هل لديكم قائمة أولية للموردين المستدامين؟
+Sara: يمكننا مشاركة أسماء من صفحة الـ green market على الموقع بعد بنائها.
+Amit: سأضع قسماً للـ vendors على الـ website ليساعد يوسف.
+Youssef: ممتاز — سأستخدم ذلك كبداية للـ outreach.
+
+Noah: أي مخاطر؟
+Rahul: التأكد أن المنفذ المحلي على المنفذ الصحيح وأن GitHub محدّث.
+Amit: سأوثّق خطوات التشغيل في README داخل المستودع.
+Sara: وأنا أتحقق من ذلك أثناء المراجعة.
+
+Aisha: من ناحية التسويق، نحتاج نبرة خضراء واضحة — استدامة، حرم جامعي، سوق أخضر.
+Layla: سأعكس نفس النبرة في قوالب الـ email automation.
+Omar: ونفس اللغة في رسائل الشركاء.
+
+Priya: في الـ pitch سأبرز: موقع AICMT، حملة Aisha، وoutreach يوسف — قصة منتج متكاملة.
+Noah: Perfect narrative for investors.
+
+Noah: تأكيد أخير بالمهام:
+Noah: ١) Aisha — marketing campaign + social
+Noah: ٢) Layla — email automation / outreach list
+Noah: ٣) Omar — partner emails
+Noah: ٤) Amit — build AICMT green website
+Noah: ٥) Rahul — deploy locally + GitHub
+Noah: ٦) Sara — review website / landing page
+Noah: ٧) Priya — pitch deck / PPT from tech progress
+Noah: ٨) Youssef — vendor outreach contacts
+Noah: ٩) Fatima — schedule next sync / follow-ups
+
+Aisha: Confirmed.
+Layla: Confirmed.
+Omar: Confirmed.
+Amit: Confirmed — website عندي.
+Rahul: Confirmed — deploy و GitHub.
+Sara: Confirmed — review.
+Priya: Confirmed — PPT يوم الجمعة.
+Youssef: Confirmed — vendor outreach.
+Fatima: Confirmed — أجدول المتابعة غداً.
+
+Noah: شكراً للجميع. نغلق الاجتماع — تابعوا التحديثات على Slack.
+Fatima: سأرسل ملخص الدعوات بعد انتهاء التسجيل.
+Noah: Done. اجتماع الحرم الأخضر مكتمل.

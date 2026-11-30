@@ -1,0 +1,17 @@
+Subject: {{ name }} — {{ solution_short }}
+
+Dear {{ recipient }},
+
+I'm {{ sender }} from the {{ name }} team. We're building {{ solution | lower_first }}{% if audience %} for {{ audience | lower_first }}{% endif %}.
+{% if features %}
+What it does:
+{% for f in features %}  • {{ f }}
+{% endfor %}{% endif %}{% if benefits %}
+Why it matters:
+{% for b in benefits %}  • {{ b }}
+{% endfor %}{% endif %}
+Would you be open to a short conversation about working together?
+
+Best regards,
+{{ sender }}
+{{ name }}

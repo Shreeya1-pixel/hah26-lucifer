@@ -1,0 +1,254 @@
+text,label,lang
+"Can you make a pitch deck for the investor meeting",CREATE_PRESENTATION,en
+"Put together slides for Monday's all-hands",CREATE_PRESENTATION,en
+"I need a presentation on our Q3 results",CREATE_PRESENTATION,en
+"Neelima please prepare the startup pitch deck",CREATE_PRESENTATION,en
+"Build a 10 slide deck explaining the product roadmap",CREATE_PRESENTATION,en
+"Create a PowerPoint for the client kickoff",CREATE_PRESENTATION,en
+"We need a short slideshow for the hackathon demo",CREATE_PRESENTATION,en
+"Make some slides summarising the research findings for the faculty panel",CREATE_PRESENTATION,en
+"Draft a sales deck for the enterprise prospects",CREATE_PRESENTATION,en
+"Could someone do the ppt for the board review",CREATE_PRESENTATION,en
+"a pitch deck",CREATE_PRESENTATION,en
+"the investor slides",CREATE_PRESENTATION,en
+"Prepare a project proposal presentation for the steering committee",CREATE_PRESENTATION,en
+"Turn the strategy into a keynote deck for leadership",CREATE_PRESENTATION,en
+"Design a six slide overview of the onboarding programme",CREATE_PRESENTATION,en
+"Get the conference talk slides ready",CREATE_PRESENTATION,en
+"Make a presentation about the new recycling initiative",CREATE_PRESENTATION,en
+"Slides for the academic seminar on climate data please",CREATE_PRESENTATION,en
+"Prepare the quarterly business review deck",CREATE_PRESENTATION,en
+"I want a deck I can present to the dean",CREATE_PRESENTATION,en
+"Rahul build the demo day presentation",CREATE_PRESENTATION,en
+"Can FollowThrough generate a deck from this discussion",CREATE_PRESENTATION,en
+"Pitch deck banana hai investors ke liye",CREATE_PRESENTATION,hi_en
+"Kal tak presentation ready kar dena",CREATE_PRESENTATION,hi_en
+"Slides bana do product launch ke liye",CREATE_PRESENTATION,hi_en
+"أعد عرضا تقديميا للمستثمرين",CREATE_PRESENTATION,ar
+"نحتاج شرائح للاجتماع القادم",CREATE_PRESENTATION,ar
+"Make a deck covering problem solution and market size",CREATE_PRESENTATION,en
+"Prepare presentation slides on the marketing plan",CREATE_PRESENTATION,en
+"Can you knock out a quick deck for tomorrow's standup with leadership",CREATE_PRESENTATION,en
+"Put the pilot results into a slide deck",CREATE_PRESENTATION,en
+"Assemble a training presentation for new hires",CREATE_PRESENTATION,en
+"Build a landing page for the product launch",CREATE_WEBSITE,en
+"Make a website for this startup",CREATE_WEBSITE,en
+"We need a simple site to collect interest from students",CREATE_WEBSITE,en
+"Rahul please build the startup landing page",CREATE_WEBSITE,en
+"Create a portfolio website for our design team",CREATE_WEBSITE,en
+"Set up an event website for the hackathon",CREATE_WEBSITE,en
+"Can you make a web page explaining the app",CREATE_WEBSITE,en
+"Design the homepage for the new brand",CREATE_WEBSITE,en
+"a website",CREATE_WEBSITE,en
+"the landing page",CREATE_WEBSITE,en
+"Spin up a product site with features and pricing",CREATE_WEBSITE,en
+"Build a one page site for the conference",CREATE_WEBSITE,en
+"Create a business website for the cafe",CREATE_WEBSITE,en
+"Code a responsive landing page with a signup call to action",CREATE_WEBSITE,en
+"Put together a microsite for the campaign",CREATE_WEBSITE,en
+"I need a site where people can learn about the service",CREATE_WEBSITE,en
+"Make a marketing website for the mobile app",CREATE_WEBSITE,en
+"Launch a web presence for the club",CREATE_WEBSITE,en
+"Build an event page with schedule and venue details",CREATE_WEBSITE,en
+"Website bana do startup ke liye",CREATE_WEBSITE,hi_en
+"Landing page kal tak live karni hai",CREATE_WEBSITE,hi_en
+"Ek website chahiye product ke liye",CREATE_WEBSITE,hi_en
+"أنشئ موقعا إلكترونيا للشركة",CREATE_WEBSITE,ar
+"نحتاج صفحة هبوط للمنتج",CREATE_WEBSITE,ar
+"Make the startup a site with hero section and features",CREATE_WEBSITE,en
+"Can you generate a website preview for the idea",CREATE_WEBSITE,en
+"Create a webpage for recruiting volunteers",CREATE_WEBSITE,en
+"Develop a landing site for the waitlist",CREATE_WEBSITE,en
+"Write a project proposal document",CREATE_DOCUMENT,en
+"Prepare a business report on the pilot",CREATE_DOCUMENT,en
+"I need a project plan doc with milestones",CREATE_DOCUMENT,en
+"Draft the strategy document for next year",CREATE_DOCUMENT,en
+"Create a Word document describing the requirements",CREATE_DOCUMENT,en
+"Write up a report for the funding committee",CREATE_DOCUMENT,en
+"Put together a proposal for the university grant",CREATE_DOCUMENT,en
+"a project proposal",CREATE_DOCUMENT,en
+"the business report",CREATE_DOCUMENT,en
+"Produce a written plan covering scope budget and risks",CREATE_DOCUMENT,en
+"Make a docx with the project charter",CREATE_DOCUMENT,en
+"Write a white paper about our approach",CREATE_DOCUMENT,en
+"Document the go to market strategy in a report",CREATE_DOCUMENT,en
+"Prepare a formal proposal for the city council",CREATE_DOCUMENT,en
+"Draft a policy document for remote work",CREATE_DOCUMENT,en
+"We need a one pager describing the initiative",CREATE_DOCUMENT,en
+"Write the concept note for the sponsors",CREATE_DOCUMENT,en
+"Create a project brief document",CREATE_DOCUMENT,en
+"Compile a written report of the user interviews",CREATE_DOCUMENT,en
+"Write a research report on recycling behaviour",CREATE_DOCUMENT,en
+"Proposal document bana do sponsors ke liye",CREATE_DOCUMENT,hi_en
+"Project plan likh do with timeline",CREATE_DOCUMENT,hi_en
+"اكتب تقريرا عن المشروع",CREATE_DOCUMENT,ar
+"أعد وثيقة مقترح المشروع",CREATE_DOCUMENT,ar
+"Prepare the implementation plan as a document",CREATE_DOCUMENT,en
+"Write a strategy paper on market expansion",CREATE_DOCUMENT,en
+"Draft a requirements specification",CREATE_DOCUMENT,en
+"Draft an email to the university administration",DRAFT_EMAIL,en
+"Write an email to the client about the delay",DRAFT_EMAIL,en
+"Sarah please email the sponsors with an update",DRAFT_EMAIL,en
+"Send a follow up email after the meeting",DRAFT_EMAIL,en
+"Can you write a mail to the vendor asking for a quote",DRAFT_EMAIL,en
+"Compose an outreach email to potential partners",DRAFT_EMAIL,en
+"an email to the dean",DRAFT_EMAIL,en
+"the follow-up email",DRAFT_EMAIL,en
+"Reply to the investor email with our timeline",DRAFT_EMAIL,en
+"Write to HR requesting two more interns",DRAFT_EMAIL,en
+"Draft a message to the team announcing the launch",DRAFT_EMAIL,en
+"Email the facilities manager about bin placement",DRAFT_EMAIL,en
+"Prepare an email proposal for the campus sustainability office",DRAFT_EMAIL,en
+"Send the customers a project update email",DRAFT_EMAIL,en
+"Write a cold email introducing our startup",DRAFT_EMAIL,en
+"Let the stakeholders know by email that we moved the deadline",DRAFT_EMAIL,en
+"Write an email inviting judges to the demo",DRAFT_EMAIL,en
+"Draft a thank you note to the speakers",DRAFT_EMAIL,en
+"Email bhej do client ko update ke saath",DRAFT_EMAIL,hi_en
+"Admin ko mail likh do permission ke liye",DRAFT_EMAIL,hi_en
+"اكتب بريدا إلكترونيا إلى الإدارة",DRAFT_EMAIL,ar
+"أرسل رسالة بريد إلى العميل",DRAFT_EMAIL,ar
+"Compose a request email to IT for laptop access",DRAFT_EMAIL,en
+"Write the meeting follow up mail to everyone who attended",DRAFT_EMAIL,en
+"Draft an internal email about the new process",DRAFT_EMAIL,en
+"Create a spreadsheet to track expenses",CREATE_SPREADSHEET,en
+"Make an Excel sheet with the budget breakdown",CREATE_SPREADSHEET,en
+"Set up a tracker for volunteer hours",CREATE_SPREADSHEET,en
+"I need a sheet listing all vendors and prices",CREATE_SPREADSHEET,en
+"Build a budget spreadsheet for the event",CREATE_SPREADSHEET,en
+"Put the survey results into a table in Excel",CREATE_SPREADSHEET,en
+"Create a Google Sheet for the inventory",CREATE_SPREADSHEET,en
+"a budget sheet",CREATE_SPREADSHEET,en
+"the expense tracker",CREATE_SPREADSHEET,en
+"Make a CSV of all participants with emails",CREATE_SPREADSHEET,en
+"Build a financial model in a spreadsheet",CREATE_SPREADSHEET,en
+"Track weekly signups in a sheet",CREATE_SPREADSHEET,en
+"Prepare a cost comparison table in Excel",CREATE_SPREADSHEET,en
+"Create a workbook for sprint capacity planning",CREATE_SPREADSHEET,en
+"Make a sheet to log recycling points per student",CREATE_SPREADSHEET,en
+"Excel sheet bana do budget ka",CREATE_SPREADSHEET,hi_en
+"Expenses ka tracker sheet chahiye",CREATE_SPREADSHEET,hi_en
+"أنشئ جدول بيانات للميزانية",CREATE_SPREADSHEET,ar
+"Set up a spreadsheet with columns for task owner and status",CREATE_SPREADSHEET,en
+"Create an attendance sheet for the workshop",CREATE_SPREADSHEET,en
+"Make a pricing calculator spreadsheet",CREATE_SPREADSHEET,en
+"Suggest ideas for a sustainable campus startup",BRAINSTORM,en
+"Let's brainstorm names for the app",BRAINSTORM,en
+"Any ideas for the hackathon project",BRAINSTORM,en
+"Give me some concepts for a fintech product",BRAINSTORM,en
+"What could we build for students",BRAINSTORM,en
+"Help us come up with features for the platform",BRAINSTORM,en
+"Brainstorm marketing angles for the launch",BRAINSTORM,en
+"What are some ways to increase recycling participation",BRAINSTORM,en
+"Throw some startup ideas at me around healthcare",BRAINSTORM,en
+"Can you propose possible solutions to low engagement",BRAINSTORM,en
+"I want options for a team offsite theme",BRAINSTORM,en
+"Help me think through ideas for the competition",BRAINSTORM,en
+"Generate a few product ideas in edtech",BRAINSTORM,en
+"What problems could a campus app solve",BRAINSTORM,en
+"Ideate on how to reduce food waste in the cafeteria",BRAINSTORM,en
+"Kuch ideas do sustainable startup ke liye",BRAINSTORM,hi_en
+"Brainstorm karte hain new features ke liye",BRAINSTORM,hi_en
+"اقترح أفكارا لمشروع ناشئ",BRAINSTORM,ar
+"ما هي الأفكار الممكنة للتطبيق",BRAINSTORM,ar
+"Suggest a few taglines for the brand",BRAINSTORM,en
+"Pitch me three directions for the redesign",BRAINSTORM,en
+"How might we make recycling fun",BRAINSTORM,en
+"Summarize this thread",SUMMARIZE,en
+"Can you give me a recap of the discussion",SUMMARIZE,en
+"What did we decide in this conversation",SUMMARIZE,en
+"TLDR of the meeting please",SUMMARIZE,en
+"Summarise the key decisions so far",SUMMARIZE,en
+"Write meeting minutes for today's call",SUMMARIZE,en
+"Give a short summary of action items",SUMMARIZE,en
+"Recap who owns what",SUMMARIZE,en
+"Condense the channel discussion into bullet points",SUMMARIZE,en
+"Prepare a meeting summary for those who missed it",SUMMARIZE,en
+"I missed the call what happened",SUMMARIZE,en
+"Sum up the outcomes of the planning session",SUMMARIZE,en
+"Can you list the decisions and owners from above",SUMMARIZE,en
+"Quick recap of where the project stands",SUMMARIZE,en
+"Summary de do is discussion ka",SUMMARIZE,hi_en
+"Meeting ka recap bhejo",SUMMARIZE,hi_en
+"لخص هذه المحادثة",SUMMARIZE,ar
+"ما الذي قررناه في الاجتماع",SUMMARIZE,ar
+"Digest the last hour of messages for me",SUMMARIZE,en
+"Pull together the highlights of this discussion",SUMMARIZE,en
+"Change the website color to green",REVISE_DELIVERABLE,en
+"Add a features section to the site",REVISE_DELIVERABLE,en
+"Make the presentation six slides",REVISE_DELIVERABLE,en
+"Change the startup name to GreenLoop",REVISE_DELIVERABLE,en
+"Update the deck title",REVISE_DELIVERABLE,en
+"Remove the pricing section",REVISE_DELIVERABLE,en
+"Can you make the email more formal",REVISE_DELIVERABLE,en
+"Use a darker theme on the landing page",REVISE_DELIVERABLE,en
+"Swap the tagline for something shorter",REVISE_DELIVERABLE,en
+"The slides are too long cut them down to five",REVISE_DELIVERABLE,en
+"Fix the typo in the hero heading",REVISE_DELIVERABLE,en
+"Rename the project in the document",REVISE_DELIVERABLE,en
+"Make the brand colour blue instead",REVISE_DELIVERABLE,en
+"Add a timeline slide to the deck",REVISE_DELIVERABLE,en
+"Change the audience to high school teachers",REVISE_DELIVERABLE,en
+"Edit the email subject line",REVISE_DELIVERABLE,en
+"Revise the proposal to include risks",REVISE_DELIVERABLE,en
+"Use the portfolio template instead",REVISE_DELIVERABLE,en
+"Website ka color green kar do",REVISE_DELIVERABLE,hi_en
+"Deck mein ek slide aur add karo",REVISE_DELIVERABLE,hi_en
+"غير لون الموقع إلى الأخضر",REVISE_DELIVERABLE,ar
+"عدل عنوان العرض التقديمي",REVISE_DELIVERABLE,ar
+"Tweak the call to action button text",REVISE_DELIVERABLE,en
+"Replace the subtitle with our new slogan",REVISE_DELIVERABLE,en
+"Visit the campus facilities office",HUMAN_TASK,en
+"Ahmed please meet the facilities manager on Thursday",HUMAN_TASK,en
+"Call the vendor and negotiate the price",HUMAN_TASK,en
+"Pick up the banners from the print shop",HUMAN_TASK,en
+"Book a room for the workshop",HUMAN_TASK,en
+"Get sign off from legal on the contract",HUMAN_TASK,en
+"Interview five students about their recycling habits",HUMAN_TASK,en
+"Install the QR stickers on the bins",HUMAN_TASK,en
+"Attend the sustainability fair and set up the booth",HUMAN_TASK,en
+"Buy the prizes for the leaderboard winners",HUMAN_TASK,en
+"Fix the broken printer on the second floor",HUMAN_TASK,en
+"Phone the dean's office to confirm the slot",HUMAN_TASK,en
+"Deliver the hardware samples to the lab",HUMAN_TASK,en
+"Sign the partnership agreement",HUMAN_TASK,en
+"Go to the bank and open the business account",HUMAN_TASK,en
+"Run the user testing session in person",HUMAN_TASK,en
+"Test the app on real devices at the library",HUMAN_TASK,en
+"Pay the venue deposit",HUMAN_TASK,en
+"Facilities office jaake baat karo",HUMAN_TASK,hi_en
+"Vendor ko call karke price fix karo",HUMAN_TASK,hi_en
+"قم بزيارة مكتب المرافق",HUMAN_TASK,ar
+"اتصل بالمورد غدا",HUMAN_TASK,ar
+"Meet the cafeteria manager to discuss bin locations",HUMAN_TASK,en
+"Collect signatures from the student council",HUMAN_TASK,en
+"Hire a photographer for the launch",HUMAN_TASK,en
+"Let's choose a recycling rewards platform",GENERAL_DISCUSSION,en
+"Students should scan QR codes earn points and compete on a leaderboard",GENERAL_DISCUSSION,en
+"Our target audience is university students",GENERAL_DISCUSSION,en
+"The brand colours will be green and white",GENERAL_DISCUSSION,en
+"I think that's a great idea",GENERAL_DISCUSSION,en
+"Good morning everyone",GENERAL_DISCUSSION,en
+"The main problem is low recycling participation",GENERAL_DISCUSSION,en
+"Let's call it EcoLoop",GENERAL_DISCUSSION,en
+"Agreed let's go with that",GENERAL_DISCUSSION,en
+"Thanks for the update",GENERAL_DISCUSSION,en
+"The demo went really well yesterday",GENERAL_DISCUSSION,en
+"I'm not sure about the pricing model yet",GENERAL_DISCUSSION,en
+"Our solution is QR based recycling rewards",GENERAL_DISCUSSION,en
+"Lunch is at one today",GENERAL_DISCUSSION,en
+"Maybe we could partner with the canteen later",GENERAL_DISCUSSION,en
+"That sounds good to me",GENERAL_DISCUSSION,en
+"The client loved the colours",GENERAL_DISCUSSION,en
+"We decided to focus on the Dubai campus first",GENERAL_DISCUSSION,en
+"Sorry I'm running five minutes late",GENERAL_DISCUSSION,en
+"The features are points leaderboard and rewards",GENERAL_DISCUSSION,en
+"Haan yeh idea accha hai",GENERAL_DISCUSSION,hi_en
+"Theek hai chalo isi ke saath chalte hain",GENERAL_DISCUSSION,hi_en
+"صباح الخير جميعا",GENERAL_DISCUSSION,ar
+"أوافق على هذه الفكرة",GENERAL_DISCUSSION,ar
+"Who else is joining the call",GENERAL_DISCUSSION,en
+"The server was slow this morning",GENERAL_DISCUSSION,en
+"Users will earn badges for streaks",GENERAL_DISCUSSION,en
+"Budget for this phase is around five thousand dirhams",GENERAL_DISCUSSION,en
+"Great work team",GENERAL_DISCUSSION,en

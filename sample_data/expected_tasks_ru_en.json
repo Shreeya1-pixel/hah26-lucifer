@@ -1,0 +1,28 @@
+[
+  {
+    "id": "ru_deck",
+    "title_contains": "pitch",
+    "owner_name": "Anya",
+    "deadline_not_unclear": true,
+    "final_decision": true,
+    "note": "RU+EN code-switch; final decision = Anya"
+  },
+  {
+    "id": "ru_outreach",
+    "title_contains": "vendor",
+    "owner_name": "Igor",
+    "deadline_not_unclear": true
+  },
+  {
+    "id": "ru_landing",
+    "title_contains": "landing",
+    "owner_name": "Lena",
+    "deadline_not_unclear": true
+  },
+  {
+    "id": "ru_analytics",
+    "title_contains": "analytics",
+    "unclear_fields_include": ["owner", "deadline"],
+    "note": "кто-то / soon must stay UNCLEAR"
+  }
+]

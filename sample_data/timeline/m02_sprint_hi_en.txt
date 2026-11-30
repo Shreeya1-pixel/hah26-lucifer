@@ -1,0 +1,30 @@
+# GreenLoop Labs — M02 HI+EN sprint · ~4 min corpus recording
+# Held 2026-11-05 · sequence 2
+
+Noah: Sprint sync for GreenLoop. Hindi and English mix is fine. Consent recorded. We need outreach, deck, deploy, vendors, and Hindi website copy.
+
+Noah: Aisha, partner outreach?
+Aisha: Main partner emails draft karungi by Thursday. I'll draft the partner outreach emails by Thursday and share the list with Omar.
+Omar: I can help send after Aisha drafts. Final: Aisha owns drafting partner outreach by Thursday.
+
+Noah: Priya, pitch materials?
+Priya: Pitch deck slides update karungi — I'll update the pitch deck slides by Friday with AICMT progress and board metrics.
+Noah: Priya owns pitch deck by Friday.
+
+Noah: Rahul, engineering?
+Rahul: GitHub deploy pipeline fix karunga by Wednesday. I'll fix the deploy pipeline on GitHub by Wednesday and ping Sara for review.
+Sara: I'll review after Rahul opens the PR.
+
+Noah: Fatima, ops?
+Fatima: Vendor follow-ups schedule karungi this week. I'll schedule vendor follow-ups this week and book slots.
+
+Noah: Sara, Hindi copy on the site?
+Sara: Website copy Hindi mein review karungi by Monday — I'll review the website copy in Hindi by Monday. If it slips we escalate.
+
+Noah: FollowThrough will split these to Marketing, Tech, and Ops and nudge on Slack. Close M02.
+Aisha: Done.
+Priya: Done.
+Rahul: Done.
+Fatima: Done.
+Sara: Noted.
+Noah: Thanks team. End of M02 sprint sync.

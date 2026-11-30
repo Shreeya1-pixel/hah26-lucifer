@@ -1,0 +1,16 @@
+# Held-out meeting written AFTER the extract/intent models were frozen
+# Purpose: honest judge probe — not used to tune thresholds
+# Language: EN · fictional GreenLoop ops sync
+
+Noah: Quick held-out sync. Consent on. We need three new owners only.
+
+Noah: Zara will publish the Q1 sustainability newsletter by next Tuesday.
+Zara: Confirmed — I'll publish the Q1 sustainability newsletter by next Tuesday.
+
+Noah: Ken owns the vendor risk spreadsheet refresh by Wednesday.
+Ken: I'll refresh the vendor risk spreadsheet by Wednesday.
+
+Noah: Mira will book the facilities walkthrough for the new lab wing by Friday.
+Mira: I'll book the facilities walkthrough by Friday.
+
+Noah: Do not invent extra tasks. Close.

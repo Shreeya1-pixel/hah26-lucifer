@@ -1,0 +1,12 @@
+{"id": "ppt_project_proposal", "theme": "clean",
+ "slides": [
+  {"layout": "title", "title": "{name}", "fields": ["name", "tagline"], "priority": 1, "required": true},
+  {"layout": "statement", "title": "Background", "fields": ["problem"], "priority": 3},
+  {"layout": "statement", "title": "Proposal", "fields": ["solution"], "priority": 2, "required": true},
+  {"layout": "bullets", "title": "Objectives", "fields": ["objectives"], "priority": 4},
+  {"layout": "cards", "title": "Scope & features", "fields": ["features"], "priority": 5},
+  {"layout": "two_column", "title": "Stakeholders & benefits", "fields": ["audience", "benefits"], "priority": 6},
+  {"layout": "bullets", "title": "Implementation", "fields": ["implementation"], "priority": 7},
+  {"layout": "timeline_table", "title": "Timeline", "fields": ["timeline"], "priority": 8},
+  {"layout": "next_steps", "title": "Owners & next steps", "fields": ["tasks"], "priority": 9}
+ ]}

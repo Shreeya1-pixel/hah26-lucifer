@@ -1,0 +1,11 @@
+{"id": "ppt_general", "theme": "clean",
+ "slides": [
+  {"layout": "title", "title": "{name}", "fields": ["name", "tagline"], "priority": 1, "required": true},
+  {"layout": "statement", "title": "Context", "fields": ["problem"], "priority": 3},
+  {"layout": "statement", "title": "Overview", "fields": ["solution"], "priority": 2},
+  {"layout": "bullets", "title": "Objectives", "fields": ["objectives"], "priority": 4},
+  {"layout": "cards", "title": "Highlights", "fields": ["features"], "priority": 5},
+  {"layout": "two_column", "title": "Audience & benefits", "fields": ["audience", "benefits"], "priority": 6},
+  {"layout": "timeline_table", "title": "Timeline", "fields": ["timeline"], "priority": 7},
+  {"layout": "next_steps", "title": "Next steps", "fields": ["tasks"], "priority": 8}
+ ]}

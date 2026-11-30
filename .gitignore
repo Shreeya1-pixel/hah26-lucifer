@@ -1,0 +1,33 @@
+# Secrets & local env
+.venv/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+.pytest_cache/
+*.db
+
+# Runtime / local data (may contain Slack tokens / outbox)
+/data/
+outputs/
+_research/
+.DS_Store
+
+# Heavy generated audio (keep one judge-reproducible demo under demo_audio/)
+sample_data/recordings/
+*.wav
+*.mp3
+!sample_data/demo_audio/
+!sample_data/demo_audio/**
+!sample_data/**/*.txt
+
+# Pitch builds — keep PDF required by hackathon rules
+pitch/__pycache__/
+*.pptx
+*.pdf
+!pitch/*.pdf
+
+# Node site deps if present
+sample_data/demo_sites/**/node_modules/
+sample_data/demo_sites/**/.next/

@@ -1,0 +1,24 @@
+[
+  {
+    "title_contains": "pitch deck",
+    "owner_name": "Priya",
+    "deadline_not_unclear": true,
+    "final_decision": true,
+    "note": "Earlier Amit/Priya flip-flop; final = Priya by Friday"
+  },
+  {
+    "title_contains": "vendor",
+    "owner_name": "Amit",
+    "helper_type": "outreach",
+    "deadline_not_unclear": true
+  },
+  {
+    "title_contains": "landing page",
+    "owner_name": "Sara",
+    "deadline_not_unclear": true
+  },
+  {
+    "title_contains": "analytics",
+    "unclear_fields_include": ["owner", "deadline"]
+  }
+]

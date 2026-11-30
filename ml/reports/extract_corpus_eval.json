@@ -1,0 +1,178 @@
+{
+  "generated_at": "2026-11-30T19:35:46.903165+00:00",
+  "corpus_id": "greenloop-pilot-v1",
+  "trained": true,
+  "mode": "live_extract_eval",
+  "aggregate": {
+    "n_meetings": 5,
+    "n_gold_tasks": 23,
+    "n_pred_tasks": 44,
+    "n_hits": 22,
+    "mean_extract_f1": 0.675,
+    "mean_owner_accuracy": 0.7727,
+    "macro_precision": 0.5,
+    "macro_recall": 0.9565,
+    "languages": [
+      "ar",
+      "en",
+      "hi_en"
+    ],
+    "mean_intent_macro_f1": 0.9234
+  },
+  "per_meeting": [
+    {
+      "id": "M01",
+      "sequence": 1,
+      "language": "en",
+      "extract_precision": 0.4444,
+      "extract_recall": 1.0,
+      "extract_f1": 0.6154,
+      "owner_accuracy": 0.5,
+      "n_gold_tasks": 4,
+      "n_pred_tasks": 9,
+      "n_hits": 4,
+      "engine": "local-ml-lora",
+      "intent_macro_f1": 0.9234
+    },
+    {
+      "id": "M02",
+      "sequence": 2,
+      "language": "hi_en",
+      "extract_precision": 0.625,
+      "extract_recall": 1.0,
+      "extract_f1": 0.7692,
+      "owner_accuracy": 1.0,
+      "n_gold_tasks": 5,
+      "n_pred_tasks": 8,
+      "n_hits": 5,
+      "engine": "local-ml-lora",
+      "intent_macro_f1": 0.9234
+    },
+    {
+      "id": "M03",
+      "sequence": 3,
+      "language": "ar",
+      "extract_precision": 1.0,
+      "extract_recall": 1.0,
+      "extract_f1": 1.0,
+      "owner_accuracy": 0.5,
+      "n_gold_tasks": 6,
+      "n_pred_tasks": 6,
+      "n_hits": 6,
+      "engine": "local-ml-lora",
+      "intent_macro_f1": 0.9234
+    },
+    {
+      "id": "M04",
+      "sequence": 4,
+      "language": "en",
+      "extract_precision": 0.5,
+      "extract_recall": 0.8,
+      "extract_f1": 0.6154,
+      "owner_accuracy": 1.0,
+      "n_gold_tasks": 5,
+      "n_pred_tasks": 8,
+      "n_hits": 4,
+      "engine": "local-ml-lora",
+      "intent_macro_f1": 0.9234
+    },
+    {
+      "id": "M05",
+      "sequence": 5,
+      "language": "en",
+      "extract_precision": 0.2308,
+      "extract_recall": 1.0,
+      "extract_f1": 0.375,
+      "owner_accuracy": 1.0,
+      "n_gold_tasks": 3,
+      "n_pred_tasks": 13,
+      "n_hits": 3,
+      "engine": "local-ml-lora",
+      "intent_macro_f1": 0.9234
+    }
+  ],
+  "honesty": "Scores from running local_extract on timeline transcripts vs gold JSON \u2014 not hard-coded demo numbers.",
+  "pipeline": {
+    "extract": "tiny-LoRA commitment adapter + NER fusion + SHA-256 train seal",
+    "intent": "TF-IDF(word 1-2g + char_wb 2-5g) \u2192 LogisticRegression(balanced)",
+    "lora_train_sha": "f1b2b71d83d15462f52f4aa447f99077ee0d41f49673acff00788823384739d2",
+    "lora_n_train": 100,
+    "trained_at": "2026-11-30T19:35:46.903165+00:00"
+  },
+  "intent_live": {
+    "test_accuracy": 0.9254,
+    "test_macro_f1": 0.9234,
+    "n_train": 253,
+    "n_test": 67
+  },
+  "lora_live": {
+    "n_train": 80,
+    "n_test": 20,
+    "accuracy": 0.95,
+    "precision": 0.9231,
+    "recall": 1.0,
+    "f1": 0.96,
+    "train_sha": "d46e4d6e4566cc10c0b37aea635819b8427fdb780ebc05c6f3681c75ac9d675a",
+    "algorithm": "tfidf+lr + tiny-LoRA(r=8)"
+  },
+  "heldout_m06": {
+    "generated_at": "2026-11-30T19:35:47.254375+00:00",
+    "meeting_id": "heldout_m06",
+    "frozen_before_write": true,
+    "language": "en",
+    "engine": "local-ml-lora",
+    "n_gold_tasks": 3,
+    "n_pred_tasks": 5,
+    "n_hits": 3,
+    "precision": 0.6,
+    "recall": 1.0,
+    "f1": 0.75,
+    "owners_recovered": 3,
+    "owners_total": 3,
+    "owner_recovery_rate": 1.0,
+    "per_gold": [
+      {
+        "gold_id": "h06_news",
+        "title_contains": "newsletter",
+        "want_owner": "Zara",
+        "got_owner": "Zara",
+        "matched": true,
+        "owner_recovered": true,
+        "owner_marked_unclear": false,
+        "unclear_fields": [
+          "deadline"
+        ],
+        "pred_title": "Confirmed \u2014 I'll publish the Q1 sustainability newsletter"
+      },
+      {
+        "gold_id": "h06_risk",
+        "title_contains": "vendor risk",
+        "want_owner": "Ken",
+        "got_owner": "Ken",
+        "matched": true,
+        "owner_recovered": true,
+        "owner_marked_unclear": false,
+        "unclear_fields": [
+          "deadline"
+        ],
+        "pred_title": "refresh the vendor risk spreadsheet"
+      },
+      {
+        "gold_id": "h06_walk",
+        "title_contains": "walkthrough",
+        "want_owner": "Mira",
+        "got_owner": "Mira",
+        "matched": true,
+        "owner_recovered": true,
+        "owner_marked_unclear": false,
+        "unclear_fields": [],
+        "pred_title": "book the facilities walkthrough"
+      }
+    ],
+    "honesty": "Held-out M06: 3/3 gold tasks matched; 3/3 owners recovered by name; 2 extra predictions (precision pressure). Zara/Ken/Mira were never in the train gazetteer \u2014 recovery comes from speaker/'Name will' patterns + LoRA commitment scores, not roster lookup."
+  },
+  "drift": {
+    "status": "recomputed",
+    "note": "Re-scored after LoRA train + GreenLoop M01\u2013M05 + held-out M06"
+  }
+}

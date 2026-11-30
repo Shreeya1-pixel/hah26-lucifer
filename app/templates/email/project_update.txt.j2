@@ -1,0 +1,19 @@
+Subject: {{ name }} — project update
+
+Hi {{ recipient }},
+
+Here is a short update on {{ name }}.
+{% if decisions %}
+Decisions so far:
+{% for d in decisions %}  • {{ d }}
+{% endfor %}{% endif %}{% if tasks %}
+Who is doing what:
+{% for t in tasks %}  • {{ t.owner }} — {{ t.title }}{% if t.deadline %} (due {{ t.deadline }}){% endif %}
+{% endfor %}{% endif %}{% if timeline %}
+Upcoming milestones:
+{% for m in timeline %}  • {{ m.milestone }} — {{ m.when }}
+{% endfor %}{% endif %}
+Happy to answer any questions.
+
+Best,
+{{ sender }}

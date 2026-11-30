@@ -1,0 +1,24 @@
+# Fake 5-minute sprint sync — Hindi + English code-switch (tested with deterministic extractor)
+# Named owners (demo must show work split across people):
+#   Priya  → pitch deck
+#   Amit   → vendor outreach (mass Gmail / LinkedIn / Instagram)
+#   Sara   → landing page copy
+#   Noah   → organiser (does not take execution tasks)
+
+Noah: Ok team, jaldi se wrap up karte hain. Pitch deck update — who owns it?
+Priya: Main pehle soch rahi thi Amit karega, but actually I'll send the pitch deck by Friday.
+Amit: Wait, earlier Priya said I'll own the deck — no, final decision: Priya will send the pitch deck by Friday. Confirmed.
+Priya: Haan, confirmed. I'll send the pitch deck by Friday.
+
+Noah: Vendor outreach — we need to contact many vendors on Gmail, LinkedIn, and Instagram.
+Amit: Assign this to someone. They should start soon.
+Noah: That's too vague. Amit, can you take vendor outreach?
+Amit: Ok — I'll contact 100 vendors by next week. Outreach list ready for Gmail, LinkedIn, and Instagram.
+
+Sara: Landing page copy?
+Sara: I'll draft the landing page copy by tomorrow.
+
+Noah: Analytics dashboard — hmm someone should look at it soon.
+[DECISION] someone | look at analytics dashboard | soon | Noah: Analytics dashboard — hmm someone should look at it soon.
+
+Noah: Great. So clear split — Priya owns the deck, Amit owns outreach, Sara owns landing copy. Next meeting Friday.

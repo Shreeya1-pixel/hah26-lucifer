@@ -1,0 +1,7 @@
+[
+  {"id": "m02_outreach", "title_contains": "outreach", "owner_name": "Aisha"},
+  {"id": "m02_deck", "title_contains": "pitch", "owner_name": "Priya"},
+  {"id": "m02_deploy", "title_contains": "deploy", "owner_name": "Rahul"},
+  {"id": "m02_vendor", "title_contains": "vendor", "owner_name": "Fatima"},
+  {"id": "m02_hindi", "title_contains": "Hindi", "owner_name": "Sara"}
+]

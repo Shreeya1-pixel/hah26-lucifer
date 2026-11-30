@@ -1,0 +1,10 @@
+{
+  "n_train": 80,
+  "n_test": 20,
+  "accuracy": 0.95,
+  "precision": 0.9231,
+  "recall": 1.0,
+  "f1": 0.96,
+  "train_sha": "d46e4d6e4566cc10c0b37aea635819b8427fdb780ebc05c6f3681c75ac9d675a",
+  "algorithm": "tfidf+lr + tiny-LoRA(r=8)"
+}

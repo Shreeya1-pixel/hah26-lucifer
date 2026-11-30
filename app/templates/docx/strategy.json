@@ -1,0 +1,11 @@
+{"id": "doc_strategy", "title": "{name} — Strategy",
+ "sections": [
+  {"heading": "Vision and objectives", "type": "bullets", "field": "objectives"},
+  {"heading": "Current situation", "type": "paragraph", "field": "problem"},
+  {"heading": "Strategy", "type": "paragraph", "field": "solution"},
+  {"heading": "Target segments", "type": "paragraph", "field": "audience"},
+  {"heading": "Value delivered", "type": "bullets", "field": "benefits"},
+  {"heading": "Metrics", "type": "bullets", "field": "metrics"},
+  {"heading": "Roadmap", "type": "timeline_table", "field": "timeline"},
+  {"heading": "Owners", "type": "tasks_table", "field": "tasks"}
+ ]}

@@ -1,0 +1,19 @@
+{
+  "id": "greenloop-labs",
+  "legal_name": "GreenLoop Labs Pvt. Ltd.",
+  "display_name": "GreenLoop Labs",
+  "tagline": "Campus sustainability ops — AICMT green initiatives",
+  "sector": "Climate / EdTech ops",
+  "hq": "Dubai · Bangalore",
+  "timezone": "Asia/Dubai",
+  "pilot_started": "2026-10-28",
+  "workspace": "FollowThrough",
+  "specialization": {
+    "product": "FollowThrough",
+    "focus": "Meeting → task extraction → Slack follow-up for multi-team orgs",
+    "languages_validated": ["en", "hi+en", "ar"],
+    "teams": ["Marketing", "Tech", "Ops"]
+  },
+  "roster_ref": "members.json",
+  "notes": "Hypothetical pilot org used for corpus eval and live admin timeline. Not a customer claim."
+}

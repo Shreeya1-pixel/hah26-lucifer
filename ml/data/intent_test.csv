@@ -1,0 +1,68 @@
+text,label,lang
+"Could you whip up a few slides on customer churn for Thursday",CREATE_PRESENTATION,en
+"We should have a keynote ready for the alumni event",CREATE_PRESENTATION,en
+"Priya can you own the deck for the partner pitch",CREATE_PRESENTATION,en
+"Convert these notes into a presentation for the professors",CREATE_PRESENTATION,en
+"pitch slides",CREATE_PRESENTATION,en
+"Investor meeting ke liye deck tayyar karo",CREATE_PRESENTATION,hi_en
+"جهز عرضا عن نتائج المشروع",CREATE_PRESENTATION,ar
+"Need a polished deck explaining the business model",CREATE_PRESENTATION,en
+"Could you put up a site so donors can read about the charity",CREATE_WEBSITE,en
+"Rahul own the landing page for the waitlist",CREATE_WEBSITE,en
+"Our band needs a portfolio site",CREATE_WEBSITE,en
+"a homepage",CREATE_WEBSITE,en
+"Product ke liye landing page design karo",CREATE_WEBSITE,hi_en
+"صمم موقعا للفعالية",CREATE_WEBSITE,ar
+"Make a web page for the robotics workshop registration info",CREATE_WEBSITE,en
+"Can you write up a proposal for the innovation fund",CREATE_DOCUMENT,en
+"Document our expansion strategy for the board",CREATE_DOCUMENT,en
+"I'd like a project plan with phases and owners",CREATE_DOCUMENT,en
+"a written report",CREATE_DOCUMENT,en
+"Sponsors ke liye report likhni hai",CREATE_DOCUMENT,hi_en
+"اكتب خطة المشروع",CREATE_DOCUMENT,ar
+"Prepare the final report on the recycling pilot",CREATE_DOCUMENT,en
+"Shoot an email to the landlord about the lease renewal",DRAFT_EMAIL,en
+"Sarah can you write to the administration asking for bin space",DRAFT_EMAIL,en
+"Draft a note to the investors updating them on traction",DRAFT_EMAIL,en
+"an outreach mail",DRAFT_EMAIL,en
+"Principal ko email likho event ke baare mein",DRAFT_EMAIL,hi_en
+"اكتب رسالة إلى المستثمرين",DRAFT_EMAIL,ar
+"Email the partners to schedule a follow up call",DRAFT_EMAIL,en
+"Can you set up a sheet to track bin fill levels",CREATE_SPREADSHEET,en
+"Log all sponsor contributions in Excel",CREATE_SPREADSHEET,en
+"a tracking spreadsheet",CREATE_SPREADSHEET,en
+"Inventory ke liye spreadsheet bana do",CREATE_SPREADSHEET,hi_en
+"أنشئ جدولا لتتبع المصاريف",CREATE_SPREADSHEET,ar
+"I need a table of costs per month in a spreadsheet",CREATE_SPREADSHEET,en
+"Any thoughts on what we could build for commuters",BRAINSTORM,en
+"Help me generate concepts for a wellness app",BRAINSTORM,en
+"Can you suggest some names for the club",BRAINSTORM,en
+"Hackathon ke liye kya ideas ho sakte hain",BRAINSTORM,hi_en
+"اقترح طرقا لزيادة المشاركة",BRAINSTORM,ar
+"What are possible ways to cut energy use in dorms",BRAINSTORM,en
+"Give me a rundown of this conversation",SUMMARIZE,en
+"Recap the decisions for people joining late",SUMMARIZE,en
+"Write up minutes from the sync",SUMMARIZE,en
+"Is discussion ka short summary chahiye",SUMMARIZE,hi_en
+"لخص القرارات",SUMMARIZE,ar
+"What were the takeaways from this channel",SUMMARIZE,en
+"Change the deck to eight slides",REVISE_DELIVERABLE,en
+"Make the site background white and the buttons green",REVISE_DELIVERABLE,en
+"Rename the startup to CampusCycle",REVISE_DELIVERABLE,en
+"Drop the timeline section from the proposal",REVISE_DELIVERABLE,en
+"Presentation ka title badal do",REVISE_DELIVERABLE,hi_en
+"أضف قسم الميزات إلى الموقع",REVISE_DELIVERABLE,ar
+"Make the email tone friendlier",REVISE_DELIVERABLE,en
+"Go and speak to the security desk about access cards",HUMAN_TASK,en
+"Ahmed visit the facilities team",HUMAN_TASK,en
+"Drop off the forms at the registrar",HUMAN_TASK,en
+"Printer wale se banners collect karo",HUMAN_TASK,hi_en
+"اذهب إلى مكتب الطلاب",HUMAN_TASK,ar
+"Shake hands with the sponsor at the gala and close the deal",HUMAN_TASK,en
+"Let's go with the rewards app idea",GENERAL_DISCUSSION,en
+"The audience will mainly be first year students",GENERAL_DISCUSSION,en
+"Honestly I love the green palette",GENERAL_DISCUSSION,en
+"Points should be redeemable at the campus cafe",GENERAL_DISCUSSION,en
+"Chalo yeh final hai",GENERAL_DISCUSSION,hi_en
+"شكرا لكم على العمل الرائع",GENERAL_DISCUSSION,ar
+"Hey team quick check in",GENERAL_DISCUSSION,en

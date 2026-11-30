@@ -1,0 +1,11 @@
+[
+  {
+    "title_contains": "budget report",
+    "owner_name": "Layla",
+    "deadline_not_unclear": true
+  },
+  {
+    "title_contains": "العرض",
+    "unclear_fields_include": ["owner", "deadline"]
+  }
+]

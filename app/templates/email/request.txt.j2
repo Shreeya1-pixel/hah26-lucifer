@@ -1,0 +1,14 @@
+Subject: Request{% if name %} — {{ name }}{% endif %}
+
+Dear {{ recipient }},
+
+I'm writing{% if name %} on behalf of the {{ name }} team{% endif %} to ask: {{ ask | lower_first }}.
+{% if solution %}
+For context, {{ name or "our project" }} is {{ solution | lower_first }}.
+{% endif %}{% if deadline %}
+If possible, we would appreciate a response by {{ deadline }}.
+{% endif %}
+Thank you for your time.
+
+Kind regards,
+{{ sender }}

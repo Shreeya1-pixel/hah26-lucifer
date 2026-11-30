@@ -1,0 +1,12 @@
+# Fake Arabic team sync (MSA) — tested with deterministic extractor
+# Participants: Omar (organiser), Layla, Sara
+
+Omar: حسناً، لنلخص القرارات.
+Layla: سأرسل تقرير الميزانية بحلول يوم الجمعة.
+Omar: ممتاز يا ليلى.
+Sara: سأتواصل مع الموردين قبل الأسبوع القادم.
+Omar: وبالنسبة للعرض التقديمي، سيقوم أحدهم بذلك قريباً.
+[DECISION] أحد | إعداد العرض التقديمي | قريباً | Omar: وبالنسبة للعرض التقديمي، سيقوم أحدهم بذلك قريباً.
+
+Omar: Layla will send the budget report by Friday — confirmed in English too for the mixed channel.
+Layla: I'll send the budget report by Friday.

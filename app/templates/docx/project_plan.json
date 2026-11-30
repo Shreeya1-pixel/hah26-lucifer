@@ -1,0 +1,9 @@
+{"id": "doc_project_plan", "title": "{name} — Project Plan",
+ "sections": [
+  {"heading": "Purpose", "type": "paragraph", "field": "solution"},
+  {"heading": "Objectives", "type": "bullets", "field": "objectives"},
+  {"heading": "Work breakdown and owners", "type": "tasks_table", "field": "tasks"},
+  {"heading": "Milestones", "type": "timeline_table", "field": "timeline"},
+  {"heading": "Implementation notes", "type": "bullets", "field": "implementation"},
+  {"heading": "Decisions recorded", "type": "bullets", "field": "decisions"}
+ ]}

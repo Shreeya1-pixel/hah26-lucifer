@@ -1,0 +1,431 @@
+{
+ "_doc": "Curated idea bank for LOCAL_ONLY guided brainstorming. Ideas are written by humans, ranked by TF-IDF similarity to the topic. Not AI-generated.",
+ "ideas": [
+  {
+   "title": "Recycling rewards platform",
+   "pitch": "Students scan a QR code on campus bins to log recycling, earn points and redeem rewards; a leaderboard adds friendly competition.",
+   "tags": [
+    "sustainability",
+    "sustainable",
+    "recycling",
+    "campus",
+    "students",
+    "gamification",
+    "rewards",
+    "waste"
+   ]
+  },
+  {
+   "title": "Campus food-waste marketplace",
+   "pitch": "Cafeterias list surplus meals at a discount before closing; students reserve and pick up, cutting food waste.",
+   "tags": [
+    "sustainability",
+    "sustainable",
+    "food",
+    "waste",
+    "campus",
+    "students",
+    "cafeteria"
+   ]
+  },
+  {
+   "title": "Shared e-bike and scooter pool",
+   "pitch": "A student-run pool of e-bikes with QR unlock for trips between campus buildings and nearby housing.",
+   "tags": [
+    "sustainability",
+    "sustainable",
+    "transport",
+    "mobility",
+    "campus",
+    "students",
+    "energy"
+   ]
+  },
+  {
+   "title": "Dorm energy challenge",
+   "pitch": "Floors compete to cut electricity use; smart-plug or meter readings feed a weekly leaderboard.",
+   "tags": [
+    "sustainability",
+    "sustainable",
+    "energy",
+    "campus",
+    "dorms",
+    "students",
+    "gamification"
+   ]
+  },
+  {
+   "title": "Textbook and gear swap",
+   "pitch": "A peer-to-peer swap for textbooks, lab coats and calculators so items get reused each semester.",
+   "tags": [
+    "sustainability",
+    "sustainable",
+    "reuse",
+    "campus",
+    "students",
+    "marketplace",
+    "circular"
+   ]
+  },
+  {
+   "title": "Refill station map",
+   "pitch": "A live map of water-refill and zero-waste stations on campus with crowd-reported status.",
+   "tags": [
+    "sustainability",
+    "sustainable",
+    "plastic",
+    "water",
+    "campus",
+    "map",
+    "students"
+   ]
+  },
+  {
+   "title": "Green events toolkit",
+   "pitch": "Checklists and supplier lists that help student clubs run low-waste events, with a badge for compliant events.",
+   "tags": [
+    "sustainability",
+    "sustainable",
+    "events",
+    "clubs",
+    "campus",
+    "waste"
+   ]
+  },
+  {
+   "title": "Carbon footprint tracker for commuters",
+   "pitch": "Logs commute mode and shows weekly CO₂ saved versus driving, with team goals.",
+   "tags": [
+    "sustainability",
+    "sustainable",
+    "carbon",
+    "climate",
+    "transport",
+    "commuters",
+    "tracking"
+   ]
+  },
+  {
+   "title": "Upcycling workshop platform",
+   "pitch": "Book hands-on repair and upcycling workshops run by students and local makers.",
+   "tags": [
+    "sustainability",
+    "sustainable",
+    "repair",
+    "reuse",
+    "community",
+    "workshops",
+    "circular"
+   ]
+  },
+  {
+   "title": "Composting pickup scheduler",
+   "pitch": "Residents schedule organic-waste pickups that go to a community compost partner.",
+   "tags": [
+    "sustainability",
+    "sustainable",
+    "compost",
+    "food",
+    "waste",
+    "community",
+    "logistics"
+   ]
+  },
+  {
+   "title": "Peer tutoring matchmaker",
+   "pitch": "Matches students who need help in a course with peers who aced it, with session booking.",
+   "tags": [
+    "education",
+    "edtech",
+    "students",
+    "campus",
+    "tutoring",
+    "learning"
+   ]
+  },
+  {
+   "title": "Study-group finder",
+   "pitch": "Finds or forms study groups by course and schedule, with shared notes and reminders.",
+   "tags": [
+    "education",
+    "edtech",
+    "students",
+    "campus",
+    "collaboration",
+    "learning"
+   ]
+  },
+  {
+   "title": "Micro-internship board",
+   "pitch": "Short paid projects from local startups matched to student skills.",
+   "tags": [
+    "career",
+    "students",
+    "jobs",
+    "startups",
+    "campus",
+    "employment"
+   ]
+  },
+  {
+   "title": "Skill-swap community",
+   "pitch": "People trade lessons (guitar for Python, Arabic for design) using time credits.",
+   "tags": [
+    "community",
+    "learning",
+    "skills",
+    "marketplace",
+    "students"
+   ]
+  },
+  {
+   "title": "Mental-health check-in bot",
+   "pitch": "A private daily mood check-in that suggests campus resources and flags when to talk to a counsellor.",
+   "tags": [
+    "health",
+    "wellness",
+    "mental health",
+    "students",
+    "campus",
+    "chatbot"
+   ]
+  },
+  {
+   "title": "Fitness buddy matcher",
+   "pitch": "Pairs people with similar schedules and goals for gym or running sessions.",
+   "tags": [
+    "health",
+    "fitness",
+    "wellness",
+    "community",
+    "students"
+   ]
+  },
+  {
+   "title": "Clinic queue tracker",
+   "pitch": "Shows live wait times at campus or local clinics and lets patients join a virtual queue.",
+   "tags": [
+    "health",
+    "healthcare",
+    "clinic",
+    "queue",
+    "patients"
+   ]
+  },
+  {
+   "title": "Medication reminder for families",
+   "pitch": "Shared medication schedules with reminders and refill alerts for caregivers.",
+   "tags": [
+    "health",
+    "healthcare",
+    "elderly",
+    "caregivers",
+    "family",
+    "reminders"
+   ]
+  },
+  {
+   "title": "Student budgeting app",
+   "pitch": "Tracks allowance and spending categories with alerts before overspending.",
+   "tags": [
+    "fintech",
+    "finance",
+    "budget",
+    "students",
+    "money"
+   ]
+  },
+  {
+   "title": "Split-bill and rent tracker",
+   "pitch": "Roommates log shared expenses and settle up with one tap.",
+   "tags": [
+    "fintech",
+    "finance",
+    "roommates",
+    "students",
+    "payments",
+    "housing"
+   ]
+  },
+  {
+   "title": "Micro-savings round-ups",
+   "pitch": "Rounds purchases up to save spare change toward a goal like a laptop or trip.",
+   "tags": [
+    "fintech",
+    "finance",
+    "savings",
+    "students",
+    "goals"
+   ]
+  },
+  {
+   "title": "Local merchant loyalty wallet",
+   "pitch": "One digital stamp card across independent cafés and shops in a neighbourhood.",
+   "tags": [
+    "fintech",
+    "retail",
+    "loyalty",
+    "small business",
+    "community",
+    "rewards"
+   ]
+  },
+  {
+   "title": "Volunteer hour logger",
+   "pitch": "Clubs post volunteering shifts; hours are verified and exportable for CVs.",
+   "tags": [
+    "community",
+    "volunteering",
+    "students",
+    "clubs",
+    "social impact"
+   ]
+  },
+  {
+   "title": "Lost-and-found board",
+   "pitch": "Photo-based lost-and-found with location tags and claim verification.",
+   "tags": [
+    "campus",
+    "community",
+    "students",
+    "marketplace"
+   ]
+  },
+  {
+   "title": "Event discovery feed",
+   "pitch": "A single feed of campus and city events filtered by interests, with RSVP reminders.",
+   "tags": [
+    "events",
+    "campus",
+    "students",
+    "community",
+    "discovery"
+   ]
+  },
+  {
+   "title": "Hackathon team matcher",
+   "pitch": "Matches participants by skills and idea interests before an event.",
+   "tags": [
+    "events",
+    "hackathon",
+    "students",
+    "collaboration",
+    "teams"
+   ]
+  },
+  {
+   "title": "Meeting action-item tracker",
+   "pitch": "Turns meeting decisions into owned tasks with reminders until done.",
+   "tags": [
+    "productivity",
+    "work",
+    "meetings",
+    "teams",
+    "tasks"
+   ]
+  },
+  {
+   "title": "Async stand-up bot",
+   "pitch": "Collects daily updates in chat and posts a summary of blockers to the team.",
+   "tags": [
+    "productivity",
+    "work",
+    "teams",
+    "slack",
+    "remote"
+   ]
+  },
+  {
+   "title": "Room and desk booking",
+   "pitch": "Book study rooms or hot desks with check-in to release no-shows.",
+   "tags": [
+    "productivity",
+    "campus",
+    "workspace",
+    "booking",
+    "students"
+   ]
+  },
+  {
+   "title": "Accessibility route planner",
+   "pitch": "Campus map with step-free routes, lift status and accessible entrances.",
+   "tags": [
+    "accessibility",
+    "campus",
+    "map",
+    "inclusion",
+    "students"
+   ]
+  },
+  {
+   "title": "Second-hand furniture exchange",
+   "pitch": "Move-out furniture is listed and reserved by incoming students instead of being dumped.",
+   "tags": [
+    "sustainability",
+    "sustainable",
+    "reuse",
+    "housing",
+    "students",
+    "campus",
+    "circular"
+   ]
+  },
+  {
+   "title": "Smart bin fill-level alerts",
+   "pitch": "Sensors or manual QR reports tell facilities when bins are full, cutting overflow and wasted pickups.",
+   "tags": [
+    "sustainability",
+    "sustainable",
+    "waste",
+    "recycling",
+    "facilities",
+    "campus",
+    "iot"
+   ]
+  },
+  {
+   "title": "Local farm box subscription",
+   "pitch": "Weekly produce boxes from nearby farms with flexible pause and pickup points.",
+   "tags": [
+    "food",
+    "sustainability",
+    "sustainable",
+    "farm",
+    "subscription",
+    "local"
+   ]
+  },
+  {
+   "title": "Language exchange cafe",
+   "pitch": "Pairs speakers of different languages for weekly conversation meetups.",
+   "tags": [
+    "education",
+    "language",
+    "community",
+    "culture",
+    "students"
+   ]
+  },
+  {
+   "title": "Pet adoption matcher",
+   "pitch": "Matches adopters with shelter animals by lifestyle and home type.",
+   "tags": [
+    "community",
+    "animals",
+    "social impact",
+    "matching"
+   ]
+  },
+  {
+   "title": "Creator portfolio builder",
+   "pitch": "Turns a list of projects into a clean portfolio page for students and freelancers.",
+   "tags": [
+    "career",
+    "portfolio",
+    "design",
+    "students",
+    "creators"
+   ]
+  }
+ ]
+}

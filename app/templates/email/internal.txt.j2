@@ -1,0 +1,12 @@
+Subject: {{ name }} — team update
+
+Hi {{ recipient }},
+{% if decisions %}
+Quick note on what we've decided for {{ name }}:
+{% for d in decisions %}  • {{ d }}
+{% endfor %}{% endif %}{% if tasks %}
+Owners:
+{% for t in tasks %}  • {{ t.owner }} — {{ t.title }}{% if t.deadline %} (due {{ t.deadline }}){% endif %}
+{% endfor %}{% endif %}
+Thanks,
+{{ sender }}

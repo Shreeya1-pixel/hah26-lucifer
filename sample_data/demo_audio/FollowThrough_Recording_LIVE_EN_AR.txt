@@ -1,0 +1,27 @@
+# GreenLoop Labs — LIVE demo upload · mixed English + Arabic · ~5 min
+# Use as FollowThrough_Recording_LIVE_EN_AR on Desktop
+
+Noah: This is the live GreenLoop demo recording. Consent is recorded. We will mix English and Arabic so FollowThrough can extract owners across Marketing, Tech, and Ops.
+
+Noah: Amit, we need the AICMT green website polished from the partner feedback.
+Amit: سأحسّن موقع AICMT الأخضر وأحدّث صفحة الهبوط هذا الأسبوع. I'll improve the AICMT green website and update the landing page this week.
+Sara: سأراجع التصميم والمحتوى قبل النشر. I'll review design and content before publish by Thursday.
+
+Noah: Priya, board wants a short progress PPT from this meeting.
+Priya: I'll build the progress PPT by Friday with Tech and Marketing wins. FollowThrough can suggest a first draft on Slack — I'll reply with changes.
+Noah: Aisha, social proof for the launch?
+Aisha: سأنشر حملة قصيرة على إنستغرام ولينكدإن خلال يومين. I'll post a short Instagram and LinkedIn campaign in two days.
+
+Layla: سأضبط أتمتة البريد للمتابعة مع المهتمين. I'll tune email automation for follow-ups with interested leads by next week.
+Omar: سأرسل رسائل الشركاء بالعربية والإنجليزية غداً. I'll send partner emails in Arabic and English tomorrow.
+Youssef: I'll refresh the vendor outreach list by Wednesday.
+
+Rahul: I'll redeploy staging and share the GitHub link today after Amit pushes.
+Fatima: سأحجز اجتماع المتابعة بعد الإطلاق. I'll book the post-launch follow-up meeting by Friday.
+Noah: Fatima also owns reminding anyone who ignores Slack nudges.
+
+Noah: Recap for FollowThrough. Amit website. Sara review. Priya PPT. Aisha social. Layla email automation. Omar partner emails. Youssef vendors. Rahul deploy. Fatima schedule. After we approve and send to Slack, FollowThrough should message that it heard the recording, suggest the PPT, deploy the website preview, and ask for changes.
+Amit: موافق — ready.
+Priya: Ready.
+Aisha: Ready.
+Noah: End of live mixed English Arabic demo recording. Thank you.

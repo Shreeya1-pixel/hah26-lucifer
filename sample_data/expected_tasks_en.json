@@ -1,0 +1,28 @@
+[
+  {
+    "id": "en_investor",
+    "title_contains": "investor",
+    "owner_name": "Casey",
+    "deadline_not_unclear": true,
+    "final_decision": true,
+    "note": "Flip-flop then final = Casey by Friday"
+  },
+  {
+    "id": "en_security",
+    "title_contains": "security",
+    "owner_name": "Morgan",
+    "deadline_not_unclear": true
+  },
+  {
+    "id": "en_ab",
+    "title_contains": "landing",
+    "owner_name": "Riley",
+    "deadline_not_unclear": true
+  },
+  {
+    "id": "en_backlog",
+    "title_contains": "backlog",
+    "unclear_fields_include": ["owner", "deadline"],
+    "note": "someone / soon must stay UNCLEAR — never invent"
+  }
+]

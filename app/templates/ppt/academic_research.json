@@ -1,0 +1,10 @@
+{"id": "ppt_academic_research", "theme": "academic",
+ "slides": [
+  {"layout": "title", "title": "{name}", "fields": ["name", "tagline"], "priority": 1, "required": true},
+  {"layout": "statement", "title": "Research problem", "fields": ["problem"], "priority": 2, "required": true},
+  {"layout": "bullets", "title": "Objectives", "fields": ["objectives"], "priority": 3},
+  {"layout": "statement", "title": "Proposed approach", "fields": ["solution"], "priority": 4},
+  {"layout": "metrics_chart", "title": "Findings", "fields": ["metrics"], "priority": 5},
+  {"layout": "timeline_table", "title": "Timeline", "fields": ["timeline"], "priority": 6},
+  {"layout": "closing", "title": "Thank you", "fields": ["name", "contact_email"], "priority": 7}
+ ]}

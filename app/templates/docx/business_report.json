@@ -1,0 +1,12 @@
+{"id": "doc_business_report", "title": "{name} — Business Report",
+ "sections": [
+  {"heading": "Executive summary", "type": "summary"},
+  {"heading": "Background", "type": "paragraph", "field": "problem"},
+  {"heading": "Approach", "type": "paragraph", "field": "solution"},
+  {"heading": "Key figures", "type": "bullets", "field": "metrics"},
+  {"heading": "Objectives", "type": "bullets", "field": "objectives"},
+  {"heading": "Benefits", "type": "bullets", "field": "benefits"},
+  {"heading": "Decisions recorded", "type": "bullets", "field": "decisions"},
+  {"heading": "Timeline", "type": "timeline_table", "field": "timeline"},
+  {"heading": "Owners and next steps", "type": "tasks_table", "field": "tasks"}
+ ]}

@@ -1,0 +1,8 @@
+{"id": "doc_meeting_summary", "title": "Meeting Summary — {name}",
+ "sections": [
+  {"heading": "Overview", "type": "summary"},
+  {"heading": "Decisions", "type": "bullets", "field": "decisions"},
+  {"heading": "Action items", "type": "tasks_table", "field": "tasks"},
+  {"heading": "Open questions", "type": "bullets", "field": "open_questions"},
+  {"heading": "Discussion log", "type": "transcript", "field": "conversation"}
+ ]}

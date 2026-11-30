@@ -1,0 +1,22 @@
+# GreenLoop Labs — M03 Arabic partner sync · ~4 min · AICMT website
+# Held 2026-11-12 · sequence 3
+
+Noah: مرحباً — GreenLoop AICMT partner sync. Consent recorded. Today we assign website, review, social, email drip, partner intros, and vendor booking.
+
+Amit: سأبني موقع AICMT الأخضر هذا الأسبوع. I'll build the AICMT green website this week with a staging URL for Sara.
+Sara: سأراجع الموقع قبل الإطلاق. I'll review the website before launch and leave comments in GitHub.
+
+Aisha: سأطلق الحملة على وسائل التواصل خلال ثلاثة أيام. I'll launch the social campaign in three days once Amit shares preview screenshots.
+Layla: سأتمت أتمتة رسائل الحرم الجامعي. I'll automate the campus email drip by next week and send drafts to Noah.
+
+Omar: سأرسل رسائل تعريف الشركاء غداً. I'll send the partner intro emails tomorrow after Aisha's social calendar is ready.
+Fatima: سأحجز اللقاء التالي مع الموردين. I'll book the next sync with vendors by Friday.
+
+Noah: Tasks go to Tech, Marketing, and Ops. FollowThrough heard the recording — after distribute it should propose the website and ask for changes on Slack. Closing M03.
+Amit: موافق.
+Sara: موافق.
+Aisha: موافق.
+Layla: موافق.
+Omar: موافق.
+Fatima: موافق.
+Noah: شكراً. End of Arabic partner sync.

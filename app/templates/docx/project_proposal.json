@@ -1,0 +1,13 @@
+{"id": "doc_project_proposal", "title": "{name} — Project Proposal",
+ "sections": [
+  {"heading": "Summary", "type": "summary"},
+  {"heading": "Problem statement", "type": "paragraph", "field": "problem"},
+  {"heading": "Proposed solution", "type": "paragraph", "field": "solution"},
+  {"heading": "Objectives", "type": "bullets", "field": "objectives"},
+  {"heading": "Target audience", "type": "paragraph", "field": "audience"},
+  {"heading": "Key features", "type": "bullets", "field": "features"},
+  {"heading": "Expected benefits", "type": "bullets", "field": "benefits"},
+  {"heading": "Implementation", "type": "bullets", "field": "implementation"},
+  {"heading": "Timeline", "type": "timeline_table", "field": "timeline"},
+  {"heading": "Team and responsibilities", "type": "tasks_table", "field": "tasks"}
+ ]}

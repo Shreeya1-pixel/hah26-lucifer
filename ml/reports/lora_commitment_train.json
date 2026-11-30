@@ -1,0 +1,13 @@
+{
+  "train_sha": "f1b2b71d83d15462f52f4aa447f99077ee0d41f49673acff00788823384739d2",
+  "n_train": 100,
+  "n_pos": 50,
+  "n_neg": 50,
+  "rank": 8,
+  "algorithm": "tfidf+lr + tiny-LoRA(r=8)",
+  "optional_bert": {
+    "enabled": false,
+    "reason": "not_requested"
+  },
+  "adapter_path": "ml/models/lora_commitment.npz"
+}

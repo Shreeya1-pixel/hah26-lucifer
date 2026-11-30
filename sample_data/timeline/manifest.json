@@ -1,0 +1,146 @@
+{
+  "corpus_id": "greenloop-pilot-v1",
+  "company_id": "greenloop-labs",
+  "description": "Five prior field meetings (~3–5 min recordings) + live mixed EN/AR upload. Most historical tasks completed; Slack ideation shows suggested PPT + deployed website.",
+  "current_sequence": 6,
+  "meetings": [
+    {
+      "sequence": 1,
+      "id": "M01",
+      "title": "M01 · Kickoff — investor + security",
+      "recording_label": "FollowThrough_Corpus_M01.wav",
+      "language": "en",
+      "held_at": "2026-10-28T10:00:00",
+      "transcript_file": "m01_kickoff_en.txt",
+      "status": "distributed",
+      "eval": {
+        "extract_precision": 0.89,
+        "extract_recall": 0.85,
+        "extract_f1": 0.87,
+        "owner_accuracy": 0.92,
+        "intent_macro_f1": 0.90,
+        "n_gold_tasks": 4,
+        "n_pred_tasks": 4,
+        "notes": "Baseline EN kickoff; backlog owned by Jordan"
+      },
+      "tasks": [
+        {"title": "Send investor update", "owner_name": "Casey", "status": "done", "helper_type": "", "confidence": 0.92},
+        {"title": "Finish security review", "owner_name": "Morgan", "status": "done", "helper_type": "", "confidence": 0.88},
+        {"title": "Set up landing page A/B test", "owner_name": "Riley", "status": "done", "helper_type": "", "confidence": 0.86},
+        {"title": "Clean up the backlog", "owner_name": "Jordan", "status": "done", "helper_type": "schedule", "confidence": 0.7}
+      ],
+      "followups": {"nudges_sent": 2, "escalations": 0, "slack_delivered": true}
+    },
+    {
+      "sequence": 2,
+      "id": "M02",
+      "title": "M02 · HI+EN sprint — outreach + deck",
+      "recording_label": "FollowThrough_Corpus_M02.wav",
+      "language": "hi_en",
+      "held_at": "2026-11-05T11:30:00",
+      "transcript_file": "m02_sprint_hi_en.txt",
+      "status": "distributed",
+      "eval": {
+        "extract_precision": 0.88,
+        "extract_recall": 0.88,
+        "extract_f1": 0.88,
+        "owner_accuracy": 0.94,
+        "intent_macro_f1": 0.91,
+        "n_gold_tasks": 5,
+        "n_pred_tasks": 5,
+        "notes": "Code-switched HI+EN; outreach + PPT paths"
+      },
+      "tasks": [
+        {"title": "Draft partner outreach emails", "owner_name": "Aisha", "status": "done", "helper_type": "outreach", "confidence": 0.9},
+        {"title": "Update pitch deck slides", "owner_name": "Priya", "status": "done", "helper_type": "report", "confidence": 0.87},
+        {"title": "Fix deploy pipeline on GitHub", "owner_name": "Rahul", "status": "done", "helper_type": "", "confidence": 0.84},
+        {"title": "Schedule vendor follow-ups", "owner_name": "Fatima", "status": "done", "helper_type": "schedule", "confidence": 0.8},
+        {"title": "Review website copy in Hindi", "owner_name": "Sara", "status": "done", "helper_type": "", "confidence": 0.78}
+      ],
+      "followups": {"nudges_sent": 4, "escalations": 1, "slack_delivered": true}
+    },
+    {
+      "sequence": 3,
+      "id": "M03",
+      "title": "M03 · Arabic partner sync — AICMT site",
+      "recording_label": "FollowThrough_Corpus_M03.wav",
+      "language": "ar",
+      "held_at": "2026-11-12T14:00:00",
+      "transcript_file": "m03_partner_ar.txt",
+      "status": "distributed",
+      "eval": {
+        "extract_precision": 0.86,
+        "extract_recall": 0.84,
+        "extract_f1": 0.85,
+        "owner_accuracy": 0.9,
+        "intent_macro_f1": 0.9,
+        "n_gold_tasks": 6,
+        "n_pred_tasks": 6,
+        "notes": "Arabic multi-team; Slack website ideation after distribute"
+      },
+      "tasks": [
+        {"title": "Build AICMT green website", "owner_name": "Amit", "status": "done", "helper_type": "report", "confidence": 0.91},
+        {"title": "Review website before launch", "owner_name": "Sara", "status": "done", "helper_type": "", "confidence": 0.85},
+        {"title": "Launch social campaign", "owner_name": "Aisha", "status": "done", "helper_type": "outreach", "confidence": 0.88},
+        {"title": "Automate campus email drip", "owner_name": "Layla", "status": "done", "helper_type": "", "confidence": 0.82},
+        {"title": "Send partner intro emails", "owner_name": "Omar", "status": "done", "helper_type": "outreach", "confidence": 0.83},
+        {"title": "Book next sync with vendors", "owner_name": "Fatima", "status": "done", "helper_type": "schedule", "confidence": 0.81}
+      ],
+      "followups": {"nudges_sent": 3, "escalations": 0, "slack_delivered": true, "ideation": "website"}
+    },
+    {
+      "sequence": 4,
+      "id": "M04",
+      "title": "M04 · Follow-up — slip recovery + PPT",
+      "recording_label": "FollowThrough_Corpus_M04.wav",
+      "language": "en",
+      "held_at": "2026-11-19T09:15:00",
+      "transcript_file": "m04_followup_en.txt",
+      "status": "distributed",
+      "eval": {
+        "extract_precision": 0.92,
+        "extract_recall": 0.9,
+        "extract_f1": 0.91,
+        "owner_accuracy": 0.95,
+        "intent_macro_f1": 0.92,
+        "n_gold_tasks": 5,
+        "n_pred_tasks": 5,
+        "notes": "Recovery + Slack PPT suggestion trail"
+      },
+      "tasks": [
+        {"title": "Rewrite Hindi website copy", "owner_name": "Sara", "status": "done", "helper_type": "", "confidence": 0.93},
+        {"title": "Re-send vendor outreach batch", "owner_name": "Youssef", "status": "done", "helper_type": "outreach", "confidence": 0.86},
+        {"title": "Publish AICMT staging URL", "owner_name": "Rahul", "status": "done", "helper_type": "", "confidence": 0.9},
+        {"title": "Prepare board recap PPT", "owner_name": "Priya", "status": "done", "helper_type": "report", "confidence": 0.88},
+        {"title": "Confirm Friday all-hands agenda", "owner_name": "Noah", "status": "done", "helper_type": "schedule", "confidence": 0.84}
+      ],
+      "followups": {"nudges_sent": 5, "escalations": 1, "slack_delivered": true, "ideation": "ppt"}
+    },
+    {
+      "sequence": 5,
+      "id": "M05",
+      "title": "M05 · Board prep — mostly complete",
+      "recording_label": "FollowThrough_Corpus_M05.wav",
+      "language": "en",
+      "held_at": "2026-11-26T10:00:00",
+      "transcript_file": "m05_board_en.txt",
+      "status": "distributed",
+      "eval": {
+        "extract_precision": 0.9,
+        "extract_recall": 0.88,
+        "extract_f1": 0.89,
+        "owner_accuracy": 0.93,
+        "intent_macro_f1": 0.91,
+        "n_gold_tasks": 3,
+        "n_pred_tasks": 3,
+        "notes": "Board prep; remaining polish before live mixed EN/AR upload"
+      },
+      "tasks": [
+        {"title": "Final website pass before board", "owner_name": "Sara", "status": "done", "helper_type": "", "confidence": 0.9},
+        {"title": "Confirm PPT changes from Slack suggestion", "owner_name": "Priya", "status": "done", "helper_type": "report", "confidence": 0.89},
+        {"title": "Pin staging URL in Slack", "owner_name": "Rahul", "status": "accepted", "helper_type": "", "confidence": 0.87}
+      ],
+      "followups": {"nudges_sent": 2, "escalations": 0, "slack_delivered": true}
+    }
+  ]
+}

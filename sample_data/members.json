@@ -1,0 +1,23 @@
+{
+  "workspace": "FollowThrough",
+  "bot_name": "FollowThrough",
+  "main_channel": "#team-followthrough",
+  "teams": {
+    "Marketing": ["Aisha", "Layla", "Omar", "Youssef"],
+    "Tech": ["Sara", "Amit", "Rahul", "Priya"],
+    "Ops": ["Fatima", "Noah"]
+  },
+  "members": [
+    {"name": "Noah", "email": "noah@startup.example", "slack_user_id": "U_NOAH_DEMO", "role": "Organiser", "team": "Ops"},
+    {"name": "Aisha", "email": "aisha@startup.example", "slack_user_id": "U_AISHA_DEMO", "role": "Marketing lead — campaign + social", "team": "Marketing"},
+    {"name": "Layla", "email": "layla@startup.example", "slack_user_id": "U_LAYLA_DEMO", "role": "Marketing — email automation", "team": "Marketing"},
+    {"name": "Omar", "email": "omar@startup.example", "slack_user_id": "U_OMAR_DEMO", "role": "Marketing — partner emails", "team": "Marketing"},
+    {"name": "Youssef", "email": "youssef@startup.example", "slack_user_id": "U_YOUSSEF_DEMO", "role": "Marketing — vendor outreach", "team": "Marketing"},
+    {"name": "Sara", "email": "sara@startup.example", "slack_user_id": "U_SARA_DEMO", "role": "Tech lead — website review", "team": "Tech"},
+    {"name": "Amit", "email": "amit@startup.example", "slack_user_id": "U_AMIT_DEMO", "role": "Tech — AICMT green website", "team": "Tech"},
+    {"name": "Rahul", "email": "rahul@startup.example", "slack_user_id": "U_RAHUL_DEMO", "role": "Tech — deploy + GitHub", "team": "Tech"},
+    {"name": "Priya", "email": "priya@startup.example", "slack_user_id": "U_PRIYA_DEMO", "role": "Tech — pitch deck / PPT", "team": "Tech"},
+    {"name": "Fatima", "email": "fatima@startup.example", "slack_user_id": "U_FATIMA_DEMO", "role": "Ops — schedule follow-ups", "team": "Ops"}
+  ],
+  "_comment": "Live Slack: map 2–3 real IDs (Amit, Aisha, Sara). Flowchart uses team → person."
+}

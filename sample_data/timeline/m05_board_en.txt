@@ -1,0 +1,29 @@
+# GreenLoop Labs — M05 Board prep (EN) · ~4 min corpus recording
+# Held 2026-11-26 · sequence 5 · most work completed before live demo
+
+Noah: Board prep meeting. Consent recorded. We finalize completed work from M01 through M04 and assign remaining polish before the live fifth-plus demo upload.
+
+Noah: Casey — investor update status?
+Casey: Done. Investor update sent last Friday. Archiving the pack in Drive.
+Noah: Morgan — security?
+Morgan: Done. Security review signed off. Residual items tracked as low risk.
+Noah: Riley — A/B?
+Riley: Done. Landing page A/B concluded. Variant B wins. Handed creative to Aisha.
+
+Noah: Amit and Sara — website?
+Amit: Staging AICMT site is live locally. Waiting on final copy.
+Sara: Hindi rewrite is done. I'll do a final pass today then mark done.
+Noah: Priya — board deck?
+Priya: Progress PPT is drafted. FollowThrough suggested a structure on Slack — I'll confirm or request changes today.
+Noah: Layla and Youssef — outreach?
+Layla: Campus drip automation is running. Monitoring replies.
+Youssef: Vendor re-send completed. Two positive replies.
+
+Noah: Fatima — schedule?
+Fatima: Next vendor sync booked. Friday all-hands agenda confirmed with Noah.
+Noah: Remaining tasks: Sara final website pass, Priya confirm PPT changes, Rahul pin staging URL in Slack.
+Sara: I'll finish the final website pass by tomorrow.
+Priya: I'll confirm PPT changes by tomorrow.
+Rahul: I'll pin the staging URL today.
+
+Noah: Most historical tasks are complete. The next live recording can be mixed English and Arabic for the demo. FollowThrough keeps the timeline and Slack ideation trail. Close M05.

@@ -1,0 +1,20 @@
+flowchart LR
+  A[Meeting ends] --> B[AI extracts tasks]
+  B --> C{Human approves?}
+  C -->|Yes| D[Slack + Email]
+  C -->|Edit| B
+  D --> E[Owner accepts]
+  E --> F[Nudges]
+  F --> G{Done?}
+  G -->|No| H[Escalate]
+  H --> F
+  G -->|Yes| I[Weekly recap]
+  style A fill:#1A1A1A,stroke:#E10600,color:#F5F5F5
+  style B fill:#1A1A1A,stroke:#E10600,color:#F5F5F5
+  style C fill:#8B0000,stroke:#E10600,color:#F5F5F5
+  style D fill:#1A1A1A,stroke:#E10600,color:#F5F5F5
+  style E fill:#1A1A1A,stroke:#E10600,color:#F5F5F5
+  style F fill:#1A1A1A,stroke:#E10600,color:#F5F5F5
+  style G fill:#8B0000,stroke:#E10600,color:#F5F5F5
+  style H fill:#4A0000,stroke:#E10600,color:#F5F5F5
+  style I fill:#1A1A1A,stroke:#E10600,color:#F5F5F5

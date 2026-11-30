@@ -1,0 +1,292 @@
+{
+  "generated_at": "2026-11-30T19:35:47.243993+00:00",
+  "algorithm": "TF-IDF(word 1-2g + char_wb 2-5g) \u2192 LogisticRegression(balanced)",
+  "selected_C": 1.0,
+  "cv_macro_f1_train": {
+    "1.0": {
+      "mean": 0.6587,
+      "std": 0.0785
+    },
+    "4.0": {
+      "mean": 0.6501,
+      "std": 0.0694
+    },
+    "8.0": {
+      "mean": 0.6453,
+      "std": 0.0646
+    },
+    "16.0": {
+      "mean": 0.6356,
+      "std": 0.053
+    },
+    "32.0": {
+      "mean": 0.6351,
+      "std": 0.0509
+    }
+  },
+  "n_train": 253,
+  "n_test": 67,
+  "test_accuracy": 0.9254,
+  "test_macro_f1": 0.9234,
+  "confidence_threshold": 0.21,
+  "threshold_method": "lowest t with out-of-fold train precision >= 0.85 (5-fold CV on train split)",
+  "coverage_above_threshold": 0.7463,
+  "accuracy_above_threshold": 0.94,
+  "per_class": {
+    "CREATE_PRESENTATION": {
+      "precision": 0.875,
+      "recall": 0.875,
+      "f1-score": 0.875,
+      "support": 8.0
+    },
+    "CREATE_WEBSITE": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 7.0
+    },
+    "CREATE_DOCUMENT": {
+      "precision": 0.875,
+      "recall": 1.0,
+      "f1-score": 0.9333,
+      "support": 7.0
+    },
+    "DRAFT_EMAIL": {
+      "precision": 0.7778,
+      "recall": 1.0,
+      "f1-score": 0.875,
+      "support": 7.0
+    },
+    "CREATE_SPREADSHEET": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 6.0
+    },
+    "BRAINSTORM": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 6.0
+    },
+    "SUMMARIZE": {
+      "precision": 1.0,
+      "recall": 0.8333,
+      "f1-score": 0.9091,
+      "support": 6.0
+    },
+    "REVISE_DELIVERABLE": {
+      "precision": 0.8333,
+      "recall": 0.7143,
+      "f1-score": 0.7692,
+      "support": 7.0
+    },
+    "HUMAN_TASK": {
+      "precision": 0.8333,
+      "recall": 0.8333,
+      "f1-score": 0.8333,
+      "support": 6.0
+    },
+    "GENERAL_DISCUSSION": {
+      "precision": 1.0,
+      "recall": 0.8571,
+      "f1-score": 0.9231,
+      "support": 7.0
+    }
+  },
+  "confusion_matrix": {
+    "labels": [
+      "CREATE_PRESENTATION",
+      "CREATE_WEBSITE",
+      "CREATE_DOCUMENT",
+      "DRAFT_EMAIL",
+      "CREATE_SPREADSHEET",
+      "BRAINSTORM",
+      "SUMMARIZE",
+      "REVISE_DELIVERABLE",
+      "HUMAN_TASK",
+      "GENERAL_DISCUSSION"
+    ],
+    "matrix": [
+      [
+        7,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        7,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        7,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        7,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        5,
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        6
+      ]
+    ]
+  },
+  "by_language": {
+    "ar": {
+      "n": 10,
+      "accuracy": 0.9
+    },
+    "en": {
+      "n": 47,
+      "accuracy": 0.9149
+    },
+    "hi_en": {
+      "n": 10,
+      "accuracy": 0.9
+    }
+  },
+  "errors": [
+    {
+      "text": "\u062c\u0647\u0632 \u0639\u0631\u0636\u0627 \u0639\u0646 \u0646\u062a\u0627\u0626\u062c \u0627\u0644\u0645\u0634\u0631\u0648\u0639",
+      "true": "CREATE_PRESENTATION",
+      "pred": "CREATE_DOCUMENT",
+      "confidence": 0.204
+    },
+    {
+      "text": "Write up minutes from the sync",
+      "true": "SUMMARIZE",
+      "pred": "HUMAN_TASK",
+      "confidence": 0.172
+    },
+    {
+      "text": "Presentation ka title badal do",
+      "true": "REVISE_DELIVERABLE",
+      "pred": "CREATE_PRESENTATION",
+      "confidence": 0.264
+    },
+    {
+      "text": "Make the email tone friendlier",
+      "true": "REVISE_DELIVERABLE",
+      "pred": "DRAFT_EMAIL",
+      "confidence": 0.319
+    },
+    {
+      "text": "Go and speak to the security desk about access cards",
+      "true": "HUMAN_TASK",
+      "pred": "DRAFT_EMAIL",
+      "confidence": 0.192
+    },
+    {
+      "text": "Honestly I love the green palette",
+      "true": "GENERAL_DISCUSSION",
+      "pred": "REVISE_DELIVERABLE",
+      "confidence": 0.218
+    }
+  ],
+  "leakage_check": {
+    "exact_overlap": [],
+    "near_duplicates": [],
+    "threshold": 0.8,
+    "max_cross_similarity": 0.734
+  },
+  "live_retrain": true
+}

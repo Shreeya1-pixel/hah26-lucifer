@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FollowThrough</title>
+  <link rel="stylesheet" href="/static/styles.css?v=corpus11" />
+</head>
+<body>
+  <div class="live-banner">
+    <div><span class="pulse"></span><strong>FollowThrough</strong> — <span id="liveDetail">upload a recording</span></div>
+    <div id="slackBannerMeta">Slack…</div>
+  </div>
+
+  <div class="shell shell-simple">
+    <aside class="rail">
+      <h1>FollowThrough</h1>
+      <nav class="nav">
+        <button type="button" class="active" data-view="meetings">Upload</button>
+        <button type="button" data-view="actions">Admin</button>
+        <button type="button" data-view="timeline">Timeline</button>
+        <button type="button" data-view="activity">Audit</button>
+      </nav>
+      <div class="rail-meta">
+        <div><span class="dot" id="slackDot"></span><span id="slackMode">slack…</span></div>
+        <div class="rail-co" id="railCompany">GreenLoop Labs</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <h2 class="section-hd" id="pageTitle">Upload</h2>
+      <p class="section-sub" id="pageSub">Recording → teams → people → Slack</p>
+
+      <section class="view active" id="view-meetings">
+        <div class="panel">
+          <label class="checkline"><input type="checkbox" id="consent" /> Participants consented</label>
+          <label>Title</label>
+          <input id="title" type="text" value="Green campus sync" />
+          <label>Recording (.wav / .mp3) or transcript</label>
+          <input id="uploadFile" type="file" accept=".txt,.md,.wav,.mp3,.m4a,.webm,.ogg" />
+          <textarea id="transcript" placeholder="Or paste transcript…" style="min-height:100px;margin-top:0.5rem"></textarea>
+          <input id="lang" type="hidden" value="auto" />
+          <input id="orgEmail" type="hidden" value="noah@startup.example" />
+          <div class="consent" id="consentBox" hidden></div>
+          <div class="row" style="margin-top:0.85rem">
+            <button type="button" class="accent" id="uploadBtn">Upload &amp; split</button>
+            <button type="button" class="secondary" id="createBtn">Save text</button>
+            <button type="button" class="accent" id="extractBtn" disabled>Split by team</button>
+            <button type="button" class="secondary" id="distributeBtn" disabled>Send to Slack</button>
+          </div>
+          <p class="meta" id="meetingMeta" style="margin-top:0.75rem"></p>
+          <p class="meta">Judge demo file in-repo: <code>sample_data/demo_audio/FollowThrough_Recording_LIVE_EN_AR.mp3</code> (mixed EN/AR)</p>
+        </div>
+        <div class="panel" style="margin-top:0.85rem">
+          <h3>Meetings</h3>
+          <div id="meetingList"><div class="empty">None yet.</div></div>
+          <div class="row">
+            <button type="button" class="secondary" id="refreshMeetingsBtn">Refresh</button>
+          </div>
+        </div>
+        <details class="advanced-box" style="margin-top:0.85rem">
+          <summary>Slack connection</summary>
+          <label>Webhook</label>
+          <input id="slackWebhook" type="text" placeholder="https://hooks.slack.com/services/…" />
+          <label>Channel</label>
+          <input id="slackChannel" type="text" value="#team-followthrough" />
+          <label>Bot token</label>
+          <input id="slackBotToken" type="password" placeholder="xoxb-…" autocomplete="off" />
+          <textarea id="slackEmailMap" hidden>{}</textarea>
+          <div class="row" style="margin-top:0.5rem">
+            <button type="button" id="slackSaveBtn">Save</button>
+            <button type="button" class="secondary" id="slackTestBtn">Test</button>
+            <button type="button" class="secondary" id="slackDemoProfilesBtn">Create #ft- channels</button>
+          </div>
+          <pre class="log-box" id="slackLog" style="margin-top:0.5rem;display:none"></pre>
+          <div id="membersRoster" class="meta"></div>
+          <span class="pill live" id="slackStatusPill" hidden>—</span>
+        </details>
+      </section>
+
+      <section class="view" id="view-actions">
+        <div class="panel admin-summary" id="adminSummary">
+          <div class="stat"><span>Total</span><strong id="statTotal">0</strong></div>
+          <div class="stat"><span>Accepted</span><strong id="statAccepted">0</strong></div>
+          <div class="stat"><span>Done</span><strong id="statDone">0</strong></div>
+          <div class="stat"><span>Pending</span><strong id="statPending">0</strong></div>
+        </div>
+
+        <div class="panel flow-panel" style="margin-top:0.85rem">
+          <h3>Assignment flow</h3>
+          <p class="meta">Meeting → teams → people → tasks</p>
+          <div class="flow-steps" id="flowSteps" aria-hidden="true">
+            <span>Meeting</span><span class="flow-arrow">→</span>
+            <span>Teams</span><span class="flow-arrow">→</span>
+            <span>People</span><span class="flow-arrow">→</span>
+            <span>Tasks</span>
+          </div>
+          <div class="org-flow" id="orgFlow"><div class="empty">Upload a recording to see the flowchart.</div></div>
+        </div>
+
+        <div class="panel" style="margin-top:0.85rem">
+          <div class="row" style="margin:0 0 0.75rem">
+            <button type="button" id="approveBtn" disabled>Approve</button>
+            <button type="button" class="accent" id="sendSlackBtn" disabled>Send to Slack</button>
+            <button type="button" class="secondary" id="nudgeBtn" disabled>Remind all</button>
+            <button type="button" class="danger" id="deleteBtn" disabled>Delete</button>
+            <button type="button" class="secondary" id="helpersRunBtn">Run helpers</button>
+            <a class="btn secondary" href="http://127.0.0.1:3851" target="_blank" rel="noopener">AICMT site</a>
+          </div>
+          <div class="people-board" id="peopleBoard" hidden></div>
+          <pre class="log-box" id="helpersLog" style="margin-top:0.5rem;display:none"></pre>
+        </div>
+        <div class="task-list" id="tasks" style="margin-top:0.85rem"><div class="empty">No tasks.</div></div>
+        <button type="button" id="recapBtn" hidden disabled></button>
+        <button type="button" id="slackDemoBtn" hidden></button>
+        <button type="button" id="demoBtn" hidden></button>
+        <button type="button" id="demoArLongBtn" hidden></button>
+        <button type="button" id="loadHiEn" hidden></button>
+        <button type="button" id="loadAr" hidden></button>
+      </section>
+
+      <section class="view" id="view-timeline">
+        <div class="panel tl-hero" id="tlHero">
+          <div class="tl-hero-text">
+            <p class="tl-kicker" id="tlKicker">Pilot org</p>
+            <h3 id="tlCompany">GreenLoop Labs</h3>
+            <p class="meta" id="tlTagline">Campus sustainability ops — AICMT green initiatives</p>
+            <p class="meta" id="tlCorpusMeta">Corpus loading…</p>
+          </div>
+          <div class="tl-hero-stats" id="tlHeroStats"></div>
+        </div>
+
+        <div class="panel tl-analytics" style="margin-top:0.85rem">
+          <div class="tl-chart-hd">
+            <div>
+              <h3>Multi-metric extract analytics</h3>
+              <p class="meta">Dark lab view · hover a meeting node for full analysis</p>
+            </div>
+            <div class="tl-insight-chips" id="tlInsightChips"></div>
+          </div>
+          <div class="tl-dark-stage">
+            <div class="tl-chart-wrap tl-chart-dark">
+              <svg id="tlChart" class="tl-chart" viewBox="0 0 720 320" role="img" aria-label="Multi-metric meeting analytics"></svg>
+              <div id="tlHoverTip" class="tl-hover-tip" hidden></div>
+            </div>
+            <aside class="tl-analysis-pane" id="tlAnalysisPane">
+              <p class="tl-kicker">Hover analysis</p>
+              <h4 id="tlAnalysisTitle">Select a meeting</h4>
+              <p class="meta" id="tlAnalysisSub">Move over a point on the graph to inspect extract quality, completion, slips, and follow-ups.</p>
+              <div id="tlAnalysisBody" class="tl-analysis-body"></div>
+            </aside>
+          </div>
+          <div class="tl-legend tl-legend-dark">
+            <span><i class="lg lg-f1"></i> Extract F1</span>
+            <span><i class="lg lg-prec"></i> Precision</span>
+            <span><i class="lg lg-rec"></i> Recall</span>
+            <span><i class="lg lg-comp"></i> Completion</span>
+            <span><i class="lg lg-owner"></i> Owner acc.</span>
+            <span><i class="lg lg-intent"></i> Intent F1</span>
+            <span><i class="lg lg-health"></i> Health</span>
+            <span><i class="lg lg-slip"></i> Slip rate</span>
+            <span><i class="lg lg-nudge"></i> Nudge/task</span>
+          </div>
+        </div>
+
+        <div class="tl-grid tl-grid-3" style="margin-top:0.85rem">
+          <div class="panel tl-radar-panel">
+            <h3>Org health radar</h3>
+            <p class="meta">Composite dimensions across corpus + recent live</p>
+            <svg id="tlRadar" class="tl-radar" viewBox="0 0 280 240" role="img" aria-label="Org health radar"></svg>
+          </div>
+          <div class="panel">
+            <h3>ML validation</h3>
+            <div id="tlMlBlock" class="tl-ml"><div class="empty">—</div></div>
+            <button type="button" class="accent" id="tlTrainBtn" style="margin-top:0.75rem">Train &amp; score corpus</button>
+            <p class="meta" id="tlTrainMeta" style="margin-top:0.4rem">Runs real extract eval + intent retrain on M01–M05 gold</p>
+          </div>
+          <div class="panel">
+            <h3>Follow-up activity</h3>
+            <div id="tlActivity" class="tl-activity"><div class="empty">—</div></div>
+          </div>
+        </div>
+
+        <div class="panel tl-emp-panel" style="margin-top:0.85rem">
+          <div class="tl-chart-hd">
+            <div>
+              <h3>Employee trajectories</h3>
+              <p class="meta">Best-at specialty · cycle time · completion path across meetings</p>
+            </div>
+            <div class="tl-emp-filters" id="tlEmpFilters"></div>
+          </div>
+          <div class="tl-emp-grid" id="tlEmpGrid"><div class="empty">Loading employees…</div></div>
+        </div>
+
+        <div class="panel" style="margin-top:0.85rem">
+          <h3>Meeting timeline</h3>
+          <p class="meta">Prior corpus meetings show completion + live-trained ML scores</p>
+          <ol class="tl-rail" id="tlRail"><li class="empty">Loading…</li></ol>
+        </div>
+
+        <div class="row" style="margin-top:0.75rem">
+          <button type="button" class="secondary" id="tlRefreshBtn">Refresh timeline</button>
+          <button type="button" class="secondary" id="tlReseedBtn">Re-seed corpus M01–M05</button>
+        </div>
+      </section>
+
+      <section class="view" id="view-activity">
+        <div class="audit-split">
+          <div class="panel audit-panel audit-lane-slack">
+            <div class="audit-toolbar">
+              <div>
+                <h3 class="audit-title">Slack audit</h3>
+                <p class="audit-sub">Outreach · website / artifacts · nudges · channel delivery</p>
+              </div>
+              <div class="audit-toolbar-actions">
+                <span class="audit-count" id="auditCountSlack">0</span>
+                <button type="button" class="secondary" id="auditBtn">Refresh both</button>
+              </div>
+            </div>
+            <div class="audit-ledger" id="auditTableSlack" role="table" aria-label="Slack audit log">
+              <div class="audit-ledger-head" role="row">
+                <div role="columnheader">Time</div>
+                <div role="columnheader">Event</div>
+                <div role="columnheader">Mtg</div>
+                <div role="columnheader">Status</div>
+                <div role="columnheader">Detail</div>
+                <div role="columnheader">Corr</div>
+              </div>
+              <div class="audit-ledger-body" id="auditBodySlack" role="rowgroup">
+                <div class="audit-empty">No Slack events yet.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel audit-panel audit-lane-local">
+            <div class="audit-toolbar">
+              <div>
+                <h3 class="audit-title">Localhost audit</h3>
+                <p class="audit-sub">Ingest · extract · approve · ML · admin on this machine</p>
+              </div>
+              <div class="audit-toolbar-actions">
+                <span class="audit-count" id="auditCountLocal">0</span>
+              </div>
+            </div>
+            <div class="audit-ledger" id="auditTableLocal" role="table" aria-label="Localhost audit log">
+              <div class="audit-ledger-head" role="row">
+                <div role="columnheader">Time</div>
+                <div role="columnheader">Event</div>
+                <div role="columnheader">Mtg</div>
+                <div role="columnheader">Status</div>
+                <div role="columnheader">Detail</div>
+                <div role="columnheader">Corr</div>
+              </div>
+              <div class="audit-ledger-body" id="auditBodyLocal" role="rowgroup">
+                <div class="audit-empty">No local events yet.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="auditBody" hidden></div>
+        <span class="audit-count" id="auditCount" hidden>0</span>
+        <div id="outboxBody" hidden></div>
+        <pre class="log-box" id="log" hidden></pre>
+      </section>
+
+      <!-- Hidden legacy hooks so existing JS does not break -->
+      <div hidden>
+        <div id="chatThread"></div>
+        <div id="chatPeople"></div>
+        <form id="chatCompose"><input id="chatInput" /><button id="chatSendBtn"></button></form>
+        <div id="chatToLabel"></div>
+        <div id="chatSubtitle"></div>
+        <div id="draftList"></div>
+        <div id="helpers"></div>
+        <div id="outreachLog"></div>
+        <div id="outreachOwnerMeta"></div>
+        <div id="statGmail"></div>
+        <div id="statLinkedin"></div>
+        <div id="statInstagram"></div>
+        <div id="channelTabs"></div>
+        <button id="outreachMassDemoBtn"></button>
+        <button id="outreachDraftBtn"></button>
+        <button id="outreachApproveBtn"></button>
+        <button id="outreachSendBtn"></button>
+        <button id="outreachProgressBtn"></button>
+        <input id="vendorCsv" type="file" />
+        <div id="headerLogs"></div>
+        <div id="termLog"></div>
+        <div id="termSession"></div>
+        <div id="termQuick"></div>
+      </div>
+    </main>
+  </div>
+
+  <div id="taskEditModal" class="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="taskEditTitle">
+      <h3 id="taskEditTitle">Edit task</h3>
+      <p class="meta" id="taskEditMeta"></p>
+      <label>Title</label>
+      <input id="editTaskTitle" type="text" />
+      <label>Owner</label>
+      <select id="editTaskOwner"></select>
+      <label>Helper</label>
+      <select id="editTaskHelper">
+        <option value="">— none —</option>
+        <option value="outreach">outreach</option>
+        <option value="schedule">schedule</option>
+        <option value="report">report / website / PPT</option>
+      </select>
+      <div class="row" style="margin-top:0.85rem">
+        <button type="button" class="accent" id="editTaskSaveBtn">Save changes</button>
+        <button type="button" class="secondary" id="editTaskCancelBtn">Cancel</button>
+      </div>
+      <p class="meta" id="editTaskStatus" style="margin-top:0.5rem"></p>
+    </div>
+  </div>
+  <script src="/static/app.js?v=corpus11"></script>
+</body>
+</html>

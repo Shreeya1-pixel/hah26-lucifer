@@ -1,0 +1,56 @@
+{
+  "generated_at": "2026-11-30T19:35:47.254375+00:00",
+  "meeting_id": "heldout_m06",
+  "frozen_before_write": true,
+  "language": "en",
+  "engine": "local-ml-lora",
+  "n_gold_tasks": 3,
+  "n_pred_tasks": 5,
+  "n_hits": 3,
+  "precision": 0.6,
+  "recall": 1.0,
+  "f1": 0.75,
+  "owners_recovered": 3,
+  "owners_total": 3,
+  "owner_recovery_rate": 1.0,
+  "per_gold": [
+    {
+      "gold_id": "h06_news",
+      "title_contains": "newsletter",
+      "want_owner": "Zara",
+      "got_owner": "Zara",
+      "matched": true,
+      "owner_recovered": true,
+      "owner_marked_unclear": false,
+      "unclear_fields": [
+        "deadline"
+      ],
+      "pred_title": "Confirmed \u2014 I'll publish the Q1 sustainability newsletter"
+    },
+    {
+      "gold_id": "h06_risk",
+      "title_contains": "vendor risk",
+      "want_owner": "Ken",
+      "got_owner": "Ken",
+      "matched": true,
+      "owner_recovered": true,
+      "owner_marked_unclear": false,
+      "unclear_fields": [
+        "deadline"
+      ],
+      "pred_title": "refresh the vendor risk spreadsheet"
+    },
+    {
+      "gold_id": "h06_walk",
+      "title_contains": "walkthrough",
+      "want_owner": "Mira",
+      "got_owner": "Mira",
+      "matched": true,
+      "owner_recovered": true,
+      "owner_marked_unclear": false,
+      "unclear_fields": [],
+      "pred_title": "book the facilities walkthrough"
+    }
+  ],
+  "honesty": "Held-out M06: 3/3 gold tasks matched; 3/3 owners recovered by name; 2 extra predictions (precision pressure). Zara/Ken/Mira were never in the train gazetteer \u2014 recovery comes from speaker/'Name will' patterns + LoRA commitment scores, not roster lookup."
+}
