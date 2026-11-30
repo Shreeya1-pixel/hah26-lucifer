@@ -1,0 +1,6 @@
+# Held-out H13 — academic project meeting (post-freeze)
+Advisor: Capstone checkpoint.
+Helen: I'll submit the ethics form by Thursday.
+Paul: I'll record the user-study clips by next week.
+Advisor: Literature table — somehow later.
+[DECISION] someone | update literature table | later | Advisor: Literature table — somehow later.

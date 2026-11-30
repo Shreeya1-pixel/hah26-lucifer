@@ -1,0 +1,6 @@
+# Held-out H14 — chaotic overlapping speakers (post-freeze)
+Host: Chaos mode. Who owns what?
+Dex: I'll wire the webhook by Friday — wait, final decision: Dex will wire the webhook by Friday.
+Una: Earlier Dex said he'd also do docs. Final: Una will write the API docs by Monday.
+Host: Analytics — anybody?
+[DECISION] someone | look at analytics | soon | Host: Analytics — anybody?

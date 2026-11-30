@@ -1,0 +1,100 @@
+{
+  "generated_at": "2026-11-30T19:54:20.685518+00:00",
+  "n_meetings": 8,
+  "small_sample_indicative": true,
+  "macro_precision": 0.9231,
+  "macro_recall": 1.0,
+  "mean_f1": 0.9643,
+  "mean_owner_accuracy": 1.0,
+  "per_meeting": [
+    {
+      "n_gold": 3,
+      "n_pred": 3,
+      "n_hits": 3,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "owner_accuracy": 1.0,
+      "id": "h07",
+      "author": "team"
+    },
+    {
+      "n_gold": 3,
+      "n_pred": 3,
+      "n_hits": 3,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "owner_accuracy": 1.0,
+      "id": "h08",
+      "author": "team"
+    },
+    {
+      "n_gold": 3,
+      "n_pred": 3,
+      "n_hits": 3,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "owner_accuracy": 1.0,
+      "id": "h09",
+      "author": "external-style:jannat"
+    },
+    {
+      "n_gold": 3,
+      "n_pred": 4,
+      "n_hits": 3,
+      "precision": 0.75,
+      "recall": 1.0,
+      "f1": 0.8571,
+      "owner_accuracy": 1.0,
+      "id": "h10",
+      "author": "external-style:neelima"
+    },
+    {
+      "n_gold": 3,
+      "n_pred": 4,
+      "n_hits": 3,
+      "precision": 0.75,
+      "recall": 1.0,
+      "f1": 0.8571,
+      "owner_accuracy": 1.0,
+      "id": "h11",
+      "author": "team"
+    },
+    {
+      "n_gold": 3,
+      "n_pred": 3,
+      "n_hits": 3,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "owner_accuracy": 1.0,
+      "id": "h12",
+      "author": "external-style:neelima"
+    },
+    {
+      "n_gold": 3,
+      "n_pred": 3,
+      "n_hits": 3,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "owner_accuracy": 1.0,
+      "id": "h13",
+      "author": "external-style:jannat"
+    },
+    {
+      "n_gold": 3,
+      "n_pred": 3,
+      "n_hits": 3,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "owner_accuracy": 1.0,
+      "id": "h14",
+      "author": "team"
+    }
+  ],
+  "honesty": "Held-out bank written after model freeze; mixed styles; small-sample indicative."
+}

@@ -188,15 +188,43 @@ def extract_local_ml(transcript: str) -> ExtractResult:
             candidates.append(apply_unclear_flags(t))
             continue
 
+        # Drop short acknowledgements / closers / past-tense status (not new commitments)
+        body_probe = re.sub(
+            r"^(?P<speaker>[A-Za-z\u0600-\u06FF\u0900-\u097F][\w\u0600-\u06FF\u0900-\u097F]*)\s*:\s*",
+            "",
+            ln,
+        ).strip()
+        if re.fullmatch(r"(?i)موافق\.?|ok\.?|thanks\.?|شكراً?\.?|done\.?", body_probe or ""):
+            continue
+        if re.match(
+            r"(?i)^(done\.|consent recorded|board prep|tasks go to|remaining tasks:|most historical|closing |end of |quick wrap)",
+            body_probe or "",
+        ):
+            continue
+        # Past-tense status updates ("Done. X sent…") are not new assigns
+        if re.match(r"(?i)^done\b", body_probe or "") and not re.search(
+            r"(?i)\b(i'?ll|i will|let me|سأ|سوف|сделаю)\b", body_probe or ""
+        ):
+            continue
+
         detail = commitment_score_detailed(ln)
         score = float(detail["commitment_proba"])
         has_marker = bool(COMMIT_MARKERS.search(ln))
-        if score < 0.45 and not has_marker:
+        # Operating point from threshold sweep (ml/reports/threshold_sweep.json)
+        min_score = 0.75
+        if score < min_score and not (has_marker and score >= 0.55):
             continue
-        if score < 0.35:
+        if score < 0.50:
             continue
 
         spans = tag_spans(ln)
+        # Prefer labelled speaker on first-person EN/AR/RU commitments
+        sm = re.match(
+            r"^(?P<speaker>[A-Za-z\u0600-\u06FF\u0900-\u097F][\w\u0600-\u06FF\u0900-\u097F]*)\s*:\s*",
+            ln,
+        )
+        if sm and re.search(r"(?i)\b(i'?ll|i will|let me|سأ|سوف|сделаю|возьму|отправлю)\b", ln):
+            spans = {**spans, "owner": sm.group("speaker"), "owner_span": (sm.start("speaker"), sm.end("speaker"))}
         # Title: strip speaker prefix + commit verbs
         body = re.sub(
             r"^(?P<speaker>[A-Za-z\u0600-\u06FF\u0900-\u097F][\w\u0600-\u06FF\u0900-\u097F]*)\s*:\s*",

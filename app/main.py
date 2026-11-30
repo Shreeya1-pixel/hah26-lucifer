@@ -157,9 +157,19 @@ def _startup() -> None:
         pass
 
 
+@app.get("/health")
 @app.get("/api/health")
-def health() -> dict:
-    return {"ok": True, "base_url": settings.base_url}
+def health(db: Session = Depends(get_db)) -> dict:
+    """Liveness for demos / CI. Missing Slack → outbox fallback (still ok)."""
+    st = slack_client.status(db)
+    slack_ok = bool(st.get("bot_configured") or st.get("webhook_configured"))
+    return {
+        "ok": True,
+        "base_url": settings.base_url,
+        "slack_configured": slack_ok,
+        "outbox_fallback": not slack_ok,
+        "slack_mode": st.get("mode") or "outbox",
+    }
 
 
 @app.get("/api/company")
@@ -474,11 +484,24 @@ async def upload_meeting(
         else:
             try:
                 transcript, engine = transcribe_audio(dest, original_name=file.filename)
-            finally:
-                audio_discarded = discard_audio(dest)
+            except Exception as exc:  # noqa: BLE001
+                discard_audio(dest)
+                raise HTTPException(
+                    400,
+                    "Could not transcribe audio. Upload a .txt transcript, use the in-repo "
+                    f"demo_audio companion file, or install faster-whisper. Detail: {exc}",
+                ) from exc
+            audio_discarded = discard_audio(dest)
     else:
         dest.unlink(missing_ok=True)
         raise HTTPException(400, "Upload a .txt transcript or audio (.wav/.mp3/.m4a).")
+
+    if not (transcript or "").strip():
+        raise HTTPException(
+            400,
+            "Empty transcript after ingest. Paste meeting text, or use sample_data/demo_audio "
+            "with its companion .txt. Slack is optional — distribute still writes the local outbox.",
+        )
 
     m = Meeting(
         title=title,

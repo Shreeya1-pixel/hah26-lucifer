@@ -1,0 +1,49 @@
+{
+  "generated_at": "2026-11-30T19:54:20.392501+00:00",
+  "small_sample_indicative": true,
+  "sweep": [
+    {
+      "threshold": 0.35,
+      "macro_precision": 0.4681,
+      "macro_recall": 0.9565,
+      "mean_f1": 0.6542,
+      "mean_owner_accuracy": 1.0
+    },
+    {
+      "threshold": 0.45,
+      "macro_precision": 0.4889,
+      "macro_recall": 0.9565,
+      "mean_f1": 0.6746,
+      "mean_owner_accuracy": 1.0
+    },
+    {
+      "threshold": 0.55,
+      "macro_precision": 0.5366,
+      "macro_recall": 0.9565,
+      "mean_f1": 0.7132,
+      "mean_owner_accuracy": 0.95
+    },
+    {
+      "threshold": 0.65,
+      "macro_precision": 0.5366,
+      "macro_recall": 0.9565,
+      "mean_f1": 0.7132,
+      "mean_owner_accuracy": 0.95
+    },
+    {
+      "threshold": 0.75,
+      "macro_precision": 0.5789,
+      "macro_recall": 0.9565,
+      "mean_f1": 0.7406,
+      "mean_owner_accuracy": 0.95
+    }
+  ],
+  "operating_point": {
+    "threshold": 0.75,
+    "macro_precision": 0.5789,
+    "macro_recall": 0.9565,
+    "mean_f1": 0.7406,
+    "mean_owner_accuracy": 0.95
+  },
+  "rationale": "Prefer precision once recall stays \u2265 0.85 (engineering judgment vs spammy tasks)."
+}

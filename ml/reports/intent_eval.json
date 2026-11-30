@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T19:35:47.243993+00:00",
+  "generated_at": "2026-11-30T19:54:36.634798+00:00",
   "algorithm": "TF-IDF(word 1-2g + char_wb 2-5g) \u2192 LogisticRegression(balanced)",
   "selected_C": 1.0,
   "cv_macro_f1_train": {

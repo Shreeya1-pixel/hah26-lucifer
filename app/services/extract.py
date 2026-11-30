@@ -208,11 +208,14 @@ def _task_key(title: str) -> str:
         return "vendor-outreach"
     if "partner" in low:
         return "partner-emails"
-    if "مراجعة" in title or "review" in low:
+    # Word-boundary: avoid matching "review" inside "preview"
+    if "مراجعة" in title or re.search(r"(?i)\breview\b", title):
         return "website-review"
-    if "aicmt" in low or "بناء موقع" in title or ("website" in low and "review" not in low and "مراجعة" not in title):
+    if "aicmt" in low or "بناء موقع" in title or (
+        "website" in low and not re.search(r"(?i)\breview\b", title) and "مراجعة" not in title
+    ):
         return "website-build"
-    if "landing" in low and "review" not in low and "مراجعة" not in title:
+    if "landing" in low and not re.search(r"(?i)\breview\b", title) and "مراجعة" not in title:
         return "website-build"
     if "deploy" in low or "github" in low:
         return "deploy-github"

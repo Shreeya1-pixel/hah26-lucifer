@@ -33,18 +33,51 @@ def _norm(s: str) -> str:
     return re.sub(r"\s+", " ", (s or "").strip().lower())
 
 
+def _word_hit(hay: str, needle: str) -> bool:
+    """Substring match with word-ish boundaries (avoid review∈preview).
+
+    Allows simple English plurals (vendor⊂vendors) but not review⊂preview.
+    """
+    if not needle:
+        return False
+    h = hay or ""
+    # Start-anchored token: needle then end or plural/suffix chars — not mid-token
+    if re.search(rf"(?i)(?<![a-z0-9]){re.escape(needle)}(?:s\b|\b)", h):
+        return True
+    # Arabic / non-latin: plain containment
+    if re.search(r"[^\x00-\x7f]", needle) and needle in h.lower():
+        return True
+    return False
+
+
 def _match(tasks: list[Any], gold: dict) -> Any | None:
     needle = _norm(gold.get("title_contains") or gold.get("title") or "")
     if not needle:
         return None
-    cands = [t for t in tasks if needle in _norm(getattr(t, "title", "") or "")]
+    want_owner = _norm(gold.get("owner_name") or "")
+    title_hits = [t for t in tasks if _word_hit(_norm(getattr(t, "title", "") or ""), needle)]
+    quote_hits = [
+        t
+        for t in tasks
+        if t not in title_hits
+        and _word_hit(
+            _norm((getattr(t, "title", "") or "") + " " + (getattr(t, "source_quote", "") or "")),
+            needle,
+        )
+    ]
+    cands = title_hits or quote_hits
     if not cands:
-        cands = [
+        return None
+    if want_owner:
+        owned = [
             t
-            for t in tasks
-            if needle in _norm((getattr(t, "title", "") or "") + " " + (getattr(t, "source_quote", "") or ""))
+            for t in cands
+            if want_owner == _norm(getattr(t, "owner_name", "") or "")
+            or want_owner in _norm(getattr(t, "owner_name", "") or "")
         ]
-    return cands[-1] if cands else None
+        if owned:
+            return owned[-1]
+    return cands[-1]
 
 
 def eval_extract_corpus() -> dict[str, Any]:

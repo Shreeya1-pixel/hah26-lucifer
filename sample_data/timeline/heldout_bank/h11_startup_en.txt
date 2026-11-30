@@ -1,0 +1,6 @@
+# Held-out H11 — founder Slack dump style (post-freeze)
+Founder: Quick. Investors tomorrow.
+Cole: I'll polish the one-pager by 6pm.
+Bea: I'll prep the demo script by tonight.
+Founder: Pricing slide — TBD someone.
+[DECISION] someone | finish pricing slide | TBD | Founder: Pricing slide — TBD someone.

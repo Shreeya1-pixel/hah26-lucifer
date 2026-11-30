@@ -1,0 +1,6 @@
+# Held-out H07 — terse EN standup (post-freeze)
+Dev: Ship blockers only.
+Ravi: I'll fix the login flake by tomorrow.
+Mina: I'll update the status doc by Friday.
+Dev: Backlog grooming — someone should look soon.
+[DECISION] someone | look at backlog grooming | soon | Dev: Backlog grooming — someone should look soon.

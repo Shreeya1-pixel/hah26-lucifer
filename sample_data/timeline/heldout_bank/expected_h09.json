@@ -1,0 +1,5 @@
+[
+  {"id": "h09_contract", "title_contains": "contract", "owner_name": "Nour"},
+  {"id": "h09_proposal", "title_contains": "proposal", "owner_name": "Samir"},
+  {"id": "h09_pricing", "title_contains": "pricing", "unclear_fields_include": ["owner", "deadline"]}
+]

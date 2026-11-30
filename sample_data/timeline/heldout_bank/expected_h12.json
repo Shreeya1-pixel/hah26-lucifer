@@ -1,0 +1,5 @@
+[
+  {"id": "h12_poster", "title_contains": "poster", "owner_name": "Ilya"},
+  {"id": "h12_reg", "title_contains": "registration", "owner_name": "Katya"},
+  {"id": "h12_budget", "title_contains": "budget", "unclear_fields_include": ["owner", "deadline"]}
+]

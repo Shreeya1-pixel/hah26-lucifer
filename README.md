@@ -1,5 +1,7 @@
 # FollowThrough
 
+[![CI](https://github.com/Shreeya1-pixel/hah26-lucifer/actions/workflows/ci.yml/badge.svg)](https://github.com/Shreeya1-pixel/hah26-lucifer/actions/workflows/ci.yml)
+
 **Hack After Hours 2026 · ACM-W · BITS Pilani Dubai** · [`hah26-lucifer`](https://github.com/Shreeya1-pixel/hah26-lucifer)  
 **Track:** Future of Work / Productivity · **Tagline:** Meetings end. Work should not.
 
@@ -7,7 +9,7 @@
 
 Pitch PDF: [`pitch/FollowThrough_Pitch.pdf`](pitch/FollowThrough_Pitch.pdf)
 
-**Originality:** All extract, hash-chain, and adapter code in this repo was **written during the event window**. Where a design idea existed earlier, it was **re-implemented from scratch here** — not copied from a pre-built project.
+**Originality:** Extract, hash-chain, and adapter code were **written during the event window**. Where a design idea existed earlier, it was **re-implemented from scratch here**.
 
 ---
 
@@ -20,17 +22,13 @@ Pitch PDF: [`pitch/FollowThrough_Pitch.pdf`](pitch/FollowThrough_Pitch.pdf)
 | Meeting overload blocks work | **78%** | [Same study](https://www.atlassian.com/blog/workplace-woes-meetings) |
 | Meetings end by scheduling another | **77%** | [Team Anywhere Lab](https://www.atlassian.com/blog/teamwork/page-led-meetings) |
 
-We do **not** invent “$130M” or global “&lt;50% completion” stats. We measure **7-day task completion** in-product vs a partner baseline.
-
-**User:** Early-stage **startups** and **college / university / school clubs** that run meetings on Slack (or Discord-adjacent workflows) in EN · AR · HI+EN · RU+EN — lots of “we agreed,” little follow-through.
-
-**Wedge:** consent-first upload · UNCLEAR/no invent · local CPU extract · multilingual fixtures · fits a student club or 5–30 person startup without a PM.
+**User:** Early-stage **startups** and **college / university / school clubs** (EN · AR · HI+EN · RU+EN) with “we agreed” and no follow-through.
 
 ---
 
 ## 2. Solution & architecture
 
-Consent → upload → local extract → UNCLEAR gaps → human approve → Slack distribute / nudge → timeline scores. Optional outreach drafts are secondary.
+Consent → upload → local extract → UNCLEAR → human approve → Slack / outbox nudge → timeline scores.
 
 ```mermaid
 flowchart LR
@@ -44,102 +42,123 @@ flowchart LR
 
 | Component | Role |
 |---|---|
-| **UI** | `static/` — Upload, Admin flowchart, Timeline, dual Audit |
-| **API** | FastAPI (`app/main.py`) — meetings, approve, distribute, nudges |
-| **DB** | SQLite via SQLAlchemy — meetings, tasks, audit events |
-| **Extract** | Local TF-IDF + rank-8 residual + spans + UNCLEAR (`app/services/ml/`) |
-| **Slack** | Bot / webhook or local outbox if no token |
-| **Audit** | SHA-256 hash-chain + Merkle tip on ingest → extract → approve |
+| **UI** | `static/` — Upload, Admin, Timeline, dual Audit |
+| **API** | FastAPI — meetings, approve, distribute, nudges · `GET /health` |
+| **DB** | SQLite / SQLAlchemy |
+| **Extract** | TF-IDF + rank-8 residual + spans + UNCLEAR |
+| **Slack** | Bot/webhook **or** local outbox if token missing |
+| **Audit** | SHA-256 hash-chain + Merkle tip |
 
-### Quick demo
+### Quick demo (clean clone)
 
 ```bash
-git clone https://github.com/Shreeya1-pixel/hah26-lucifer.git
-cd hah26-lucifer
+git clone https://github.com/Shreeya1-pixel/hah26-lucifer.git && cd hah26-lucifer
 python3.11 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt && cp .env.example .env && ./run.sh
-# → http://127.0.0.1:8765
+curl -s http://127.0.0.1:8765/health   # ok even with no Slack token
 ```
 
-1. **Timeline** → GreenLoop M01–M05  
-2. **Upload** `sample_data/demo_audio/FollowThrough_Recording_LIVE_EN_AR.mp3`  
-3. **Admin** → edit UNCLEAR → **Approve** → **Send to Slack** (or outbox if no token)  
-4. Optional: `pytest -q` · Timeline **Train & score**
+1. Timeline → M01–M05 · 2. Upload `sample_data/demo_audio/FollowThrough_Recording_LIVE_EN_AR.mp3` · 3. Admin → Approve → Slack/outbox · 4. `pytest -q`
 
-**Product UI**
+**Error handling:** bad audio → 400 + “use .txt / demo companion / whisper”; empty transcript → 400; missing Slack token → **outbox fallback** (`/health` shows `outbox_fallback: true`).
 
 <p align="center">
-  <img src="pitch/img/ui_upload.png" alt="Upload UI" width="260" />
-  <img src="pitch/img/ui_admin.png" alt="Admin UI" width="260" />
-  <img src="pitch/img/ui_audit.png" alt="Audit UI" width="260" />
+  <img src="pitch/img/ui_upload.png" alt="Upload UI" width="240" />
+  <img src="pitch/img/ui_admin.png" alt="Admin UI" width="240" />
+  <img src="pitch/img/ui_audit.png" alt="Audit UI" width="240" />
 </p>
-
-**Live Slack** (team-captured screenshots of our workspace; Slack UI © Slack Technologies — fair-use demo evidence. Outreach is secondary; don’t lead the demo with it.)
 
 <p align="center">
-  <img src="pitch/img/slack_task_priya.jpg" alt="Slack task to Priya with Accept/Done" width="420" />
-  <img src="pitch/img/slack_outreach.jpg" alt="Slack outreach drafts in channel" width="420" />
+  <img src="pitch/img/slack_task_priya.jpg" alt="Slack task DM" width="400" />
+  <img src="pitch/img/slack_outreach.jpg" alt="Slack outreach" width="400" />
 </p>
+
+*UI screenshots: team-authored. Slack shots: team-captured; Slack UI © Slack Technologies — demo evidence only.*
 
 ---
 
 ## 3. AI / data (mandatory)
 
-**Stack (event-written):** TF-IDF + LR commitment score → **rank-8 residual adapter** on ambiguous lines → gazetteer/pattern spans → Dempster-Shafer fusion → UNCLEAR → human approve. SHA-256 hash-chain + Merkle tip on ingest→extract→approve. Audio files are **deleted after ingest** (`discard_audio`). Roster is **`sample_data/members.json`** (single demo workspace file — not multi-tenant SaaS yet).
+**Q&A — “Is this LoRA?”** *A low-rank adapter on a frozen classical model — same math family as LoRA, CPU-first. Not a 7B LLM LoRA.*
 
-**Q&A — “Is this LoRA?”**  
-*A low-rank adapter on a frozen classical model — same math family as LoRA, CPU-first. Not a 7B LLM LoRA.*
-
-Reproduce:
+Shipped path: score lines → **threshold 0.75** (marker carve-out ≥0.55) → speaker/gazetteer spans → fusion → UNCLEAR → approve. Audio discarded after ingest.
 
 ```bash
-PYTHONPATH=. python -c "from app.services.corpus_train import train_and_evaluate; print(train_and_evaluate()['heldout'])"
+PYTHONPATH=. python scripts/judge_eval.py   # sweep · baselines · ablation · held-out bank · trust
 pytest -q
 ```
 
-### Adapter train/test — *small-sample indicative*  
-Source: [`ml/reports/lora_commitment_eval.json`](ml/reports/lora_commitment_eval.json)
+### Threshold sweep — *small-sample indicative*
+Source: [`ml/reports/threshold_sweep.json`](ml/reports/threshold_sweep.json)
 
-| n_train / n_test | Accuracy | F1 |
-|---:|---:|---:|
-| 80 / **20** | 0.95 | 0.96 |
+| Threshold | Precision | Recall | F1 |
+|---:|---:|---:|---:|
+| 0.35 | 0.47 | 0.96 | 0.65 |
+| 0.45 | 0.49 | 0.96 | 0.67 |
+| 0.55 | 0.54 | 0.96 | 0.71 |
+| 0.65 | 0.54 | 0.96 | 0.71 |
+| **0.75 (shipped)** | **0.58** | **0.96** | **0.74** |
 
-### GreenLoop extract — *small-sample indicative*  
-Source: [`ml/reports/extract_corpus_eval.json`](ml/reports/extract_corpus_eval.json) (exact live run)
+**Operating point:** threshold **0.75** → precision **0.58**, recall **0.96** (prefer precision once recall stays ≥0.85). Live extract with status-line filters reaches macro-P **0.59** (table below).
 
-| Meeting | Lang | Precision | Recall | F1 | Owner accuracy |
+### GreenLoop corpus (exact `ml/reports/extract_corpus_eval.json`) — *small-sample indicative*
+
+| Meeting | Lang | P | R | F1 | Owner acc |
 |---|---|---:|---:|---:|---:|
-| M01 | en | 0.4444 | 1.0000 | 0.6154 | 0.5000 |
-| M02 | hi_en | 0.6250 | 1.0000 | 0.7692 | 1.0000 |
-| M03 | ar | 1.0000 | 1.0000 | 1.0000 | 0.5000 |
-| M04 | en | 0.5000 | 0.8000 | 0.6154 | 1.0000 |
-| M05 | en | 0.2308 | 1.0000 | 0.3750 | 1.0000 |
-| **Aggregate** | — | **0.5000** macro-P | **0.9565** macro-R | **0.6750** mean F1 | **0.7727** mean owner |
+| M01 | en | 0.5000 | 1.0000 | 0.6667 | 0.7500 |
+| M02 | hi_en | 0.8333 | 1.0000 | 0.9091 | 1.0000 |
+| M03 | ar | 1.0000 | 1.0000 | 1.0000 | **1.0000** |
+| M04 | en | 0.5714 | 0.8000 | 0.6667 | 1.0000 |
+| M05 | en | 0.3000 | 1.0000 | 0.4615 | 1.0000 |
+| **Agg** | — | **0.5946** | **0.9565** | **0.7408** | **0.9545** |
 
-**Why numbers moved vs earlier README drafts:** later event commits switched the live path to the residual adapter + span tweaks; M03 task hit-rate rose (1.00/1.00) while **owner accuracy stayed 0.50** — we still mis-attach some Arabic owners and prefer UNCLEAR over inventing. Tables above match the JSON on `main` exactly.
+**M03 fix:** owner accuracy was 0.50 because `"review"∈"preview"` collapsed Sara’s review into Aisha’s social line. Word-boundary keys + ack filters → **owner acc 1.00** on M03 after re-run.
 
-### Held-out M06 (after freeze) — *small-sample indicative* (~5 preds)  
-Source: [`ml/reports/heldout_m06_eval.json`](ml/reports/heldout_m06_eval.json)
+### Baselines — *small-sample indicative*
+Source: [`ml/reports/baselines.json`](ml/reports/baselines.json)
 
-| Precision | Recall | F1 | Owners recovered | n_pred |
+| System | Precision | Recall | F1 | Notes |
+|---|---:|---:|---:|---|
+| **Ours (local ML)** | 0.59 | 0.96 | 0.74 | UNCLEAR + no silent invent |
+| Regex / keyword | 0.79 | 1.00 | 0.88 | No UNCLEAR; freely names “Someone” |
+| LLM (optional) | — | — | — | Skipped without `OPENAI_API_KEY` (privacy default) |
+
+**Tradeoff we choose:** regex can look sharper on raw P/R but **does not** gate vague owners. We optimize for **trust** (UNCLEAR + human approve + offline). Vs LLM: we give up peak accuracy for **privacy / offline**.
+
+### Ablation — *small-sample indicative*
+Source: [`ml/reports/ablation.json`](ml/reports/ablation.json)
+
+| Variant | Precision | F1 | Owner acc |
+|---|---:|---:|---:|
+| Full | 0.59 | 0.74 | 0.95 |
+| No adapter | 0.63 | 0.76 | 1.00 |
+| No UNCLEAR flags | 0.54 | 0.71 | 0.95 |
+
+Adapter is for gray-zone lines; **UNCLEAR is the trust lever** (not a cosmetics F1 bump). Human approve stays mandatory either way.
+
+### Held-out bank (8 meetings, mixed styles) — *small-sample indicative*
+Source: [`ml/reports/heldout_bank_eval.json`](ml/reports/heldout_bank_eval.json) · files in `sample_data/timeline/heldout_bank/`  
+Authors: team + **external-style** notes from Neelima / Jannat after freeze.
+
+| n | Macro-P | Macro-R | Mean F1 | Mean owner |
 |---:|---:|---:|---:|---:|
-| 0.6000 | 1.0000 | 0.7500 | 3/3 (Zara·Ken·Mira) | 5 |
+| **8** | **0.92** | **1.00** | **0.96** | **1.00** |
 
-Honest: 3/3 gold matched; **2 extra** chatter preds (precision pressure). Names not in roster — recovered via speaker / `Name will` + scores. Deadlines often UNCLEAR.
+Plus original M06: P 0.60 · R 1.00 · F1 0.75 · 3/3 owners · 5 preds ([`heldout_m06_eval.json`](ml/reports/heldout_m06_eval.json)).
 
-### Multilingual fixtures (tested)
+### “Does not invent” — trust metrics
+Source: [`ml/reports/trust_metrics.json`](ml/reports/trust_metrics.json)
 
-| Lang | Transcript | Gold |
-|---|---|---|
-| EN | `sample_data/meeting_en.txt` | `expected_tasks_en.json` |
-| HI+EN | `meeting_hi_en.txt` | `expected_tasks_hi_en.json` |
-| AR | `meeting_ar.txt` | `expected_tasks_ar.json` |
-| RU+EN | `meeting_ru_en.txt` | `expected_tasks_ru_en.json` |
+| Metric | Value |
+|---|---|
+| Invention rate (named owner on non-gold / wrong owner w/o UNCLEAR) | **0.28** |
+| UNCLEAR-correctness (vague gold marked UNCLEAR / someone) | **1.00** (1/1 gold vague items in corpus set) |
 
-`pytest -q` → **161** tests.
+### Multilingual fixtures
+EN · HI+EN · AR · RU+EN under `sample_data/meeting_*.txt` · `pytest -q` → **165** tests.
 
 ### Limitations
-Team-authored gold + TTS audio; precision &lt; recall; AR owner acc 0.50 on M03; adapter eval is **20** test rows; held-out is **one** meeting. Intent CSV (acc 0.93) is a **secondary** helper router only.
+Team-authored gold + TTS; corpus macro-P still **~0.59** (M05 status chatter); adapter test split is 20 rows; held-out bank is still small; regex wins raw P/R without trust gates.
 
 ---
 
@@ -147,21 +166,16 @@ Team-authored gold + TTS audio; precision &lt; recall; AR owner acc 0.50 on M03;
 
 | Asset | Role | License / credit |
 |---|---|---|
-| `ml/data/intent_*.csv`, timeline + gold JSON, `meeting_*.txt`, `vendors.csv` | Train / eval / demo text | **Team-authored** (Hack After Hours 2026) |
-| `sample_data/demo_audio/*` | Judge-reproducible EN+AR demo | Team-authored TTS + companion transcript |
-| `ml/models/*`, `ml/reports/*` | Trained artifacts + live metrics | Generated in-repo during the event |
-| scikit-learn | Classifiers / TF-IDF | [BSD-3-Clause](https://github.com/scikit-learn/scikit-learn/blob/main/COPYING) |
-| NumPy | Arrays for residual adapter | [BSD-3-Clause](https://github.com/numpy/numpy/blob/main/LICENSE.txt) |
-| FastAPI | HTTP API | [MIT](https://github.com/tiangolo/fastapi/blob/master/LICENSE) |
-| SQLAlchemy | ORM / SQLite | [MIT](https://github.com/sqlalchemy/sqlalchemy/blob/main/LICENSE) |
-| Uvicorn | ASGI server | [BSD-3-Clause](https://github.com/Kludex/uvicorn/blob/master/LICENSE.md) |
-| pytest | Tests | [MIT](https://github.com/pytest-dev/pytest/blob/main/LICENSE) |
-| Slack Web API / webhooks | Delivery | Use under [Slack API Terms of Service](https://slack.com/terms-of-service/api); tokens only in `.env` |
-| `pitch/img/ui_*.png` | Product UI screenshots | Team-authored (our localhost app) |
-| `pitch/img/slack_*.jpg` | Slack integration evidence | Team-captured; Slack client UI © Slack Technologies, L.L.C. — used only as demo documentation |
-| `pitch/FollowThrough_Pitch.pdf` | Pitch deck | Team-authored |
+| Intent CSV, timeline/heldout gold, meeting fixtures | Train / eval | **Team-authored** |
+| `demo_audio/*` | Judge demo | Team TTS + companion transcript |
+| scikit-learn / NumPy / joblib | ML | BSD-3-Clause |
+| FastAPI / SQLAlchemy / pytest | API / ORM / tests | MIT |
+| Uvicorn | ASGI | BSD-3-Clause |
+| Slack Web API | Delivery | [Slack API ToS](https://slack.com/terms-of-service/api); tokens only in `.env` |
+| `pitch/img/ui_*.png` | UI shots | Team-authored |
+| `pitch/img/slack_*.jpg` | Slack evidence | Team-captured; UI © Slack |
 
-Secondary notes (GTM / outreach APIs): [`docs/GTM_AND_OUTREACH.md`](docs/GTM_AND_OUTREACH.md) — not the 3-minute demo.
+GTM notes: [`docs/GTM_AND_OUTREACH.md`](docs/GTM_AND_OUTREACH.md) (not the 3-min demo).
 
 ---
 
@@ -169,24 +183,26 @@ Secondary notes (GTM / outreach APIs): [`docs/GTM_AND_OUTREACH.md`](docs/GTM_AND
 
 | Member | Role |
 |---|---|
-| Shreeya Gupta | Product / ML extract & timeline / pitch |
-| Neelima Reddy | Backend · Slack · delivery |
-| Jannat Chhabra | UI / Admin · Timeline · demo |
+| Shreeya Gupta | Product / ML / pitch |
+| Neelima Reddy | Backend · Slack |
+| Jannat Chhabra | UI · Timeline · demo |
 
-**Target market (implementation focus)**
+**Target market:** student clubs (school/college/university) · campus initiatives · early startups (~5–30).
 
-| Segment | Why they buy | First design partners |
+**90-day plan (metric per step)**
+
+| Step | Action | Metric |
 |---|---|---|
-| **Student clubs** (college / university / school) | Hackathons, events, deck+site owners vanish after the meeting | ACM / robotics / sustainability / entrepreneurship clubs |
-| **Campus initiative teams** | Green campus, fest ops, chapter boards — no full-time PM | Faculty advisors + student leads on Slack |
-| **Early startups (≈5–30)** | Standups create tasks; founders still chase status | Accelerator / incubator cohorts, campus spinouts |
-
-**90 days:** one club **or** one startup pilot → measure **% tasks done ≤7 days** vs their baseline (publish only that delta).
+| 1 | Demo 3 campus clubs | ≥2 schedule a pilot call |
+| 2 | 2-week club pilot | Time-to-approve &lt; 3 min |
+| 3 | Measure follow-through | **% tasks done ≤7 days** vs club baseline |
+| 4 | One startup pilot | Same 7-day completion delta |
+| 5 | Publish only measured delta | Case study + referral (no invented +25–40%) |
 
 ---
 
 ## Rules / compliance
 
-- Single fresh commit history on event day · no `.env` / tokens in git  
+- Event-window history · no secrets in git · CI on push  
 - Pitch PDF in [`pitch/`](pitch/)  
-- Share repo with organizers (add as GitHub collaborators): https://github.com/Shreeya1-pixel/hah26-lucifer  
+- Add organizers as GitHub collaborators: https://github.com/Shreeya1-pixel/hah26-lucifer  

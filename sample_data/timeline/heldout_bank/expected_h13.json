@@ -1,0 +1,5 @@
+[
+  {"id": "h13_ethics", "title_contains": "ethics", "owner_name": "Helen"},
+  {"id": "h13_clips", "title_contains": "user-study", "owner_name": "Paul"},
+  {"id": "h13_lit", "title_contains": "literature", "unclear_fields_include": ["owner", "deadline"]}
+]

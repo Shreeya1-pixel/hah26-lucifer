@@ -1,0 +1,11 @@
+{
+  "invention_rate": 0.2778,
+  "n_named_preds": 36,
+  "n_inventions": 10,
+  "unclear_correctness": 1.0,
+  "n_unclear_gold": 1,
+  "n_unclear_correct": 1,
+  "note": "Invention = named owner on non-gold task, or wrong owner without UNCLEAR.",
+  "generated_at": "2026-11-30T19:54:20.763202+00:00",
+  "small_sample_indicative": true
+}

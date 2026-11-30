@@ -1,0 +1,6 @@
+# Held-out H10 — ops checklist style (post-freeze)
+Ops: Checklist closeout.
+Tess: I'll rotate the on-call calendar by Monday.
+Owen: I'll archive last week's incident notes by tomorrow.
+Ops: Capacity plan — the team will maybe revisit.
+[DECISION] someone | revisit capacity plan | soon | Ops: Capacity plan — the team will maybe revisit.
