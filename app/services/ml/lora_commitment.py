@@ -1,7 +1,8 @@
-"""Low-rank commitment adapter for FollowThrough (written during HAH 2026).
+"""Optional low-rank commitment residual for FollowThrough (HAH 2026).
 
 A low-rank residual on a frozen classical model (same math family as LoRA,
-CPU-first — not a hosted LLM adapter):
+CPU-first — not a hosted LLM adapter). Corpus ablation: no_adapter >= full on
+GreenLoop P/F1 — do not claim an extract F1 win; keep this path optional.
   1. Frozen TF-IDF + LogisticRegression base.
   2. Rank-r residual Δlogit = (x @ Aᵀ) @ Bᵀ, trained only on labelled lines.
   3. Optional DistilBERT + PEFT path if torch/peft exist (off by default).

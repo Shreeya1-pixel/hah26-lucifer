@@ -443,7 +443,12 @@ def main() -> None:
         "full": aggregate(meetings, extract_local_ml),
         "no_adapter": aggregate(meetings, extract_no_adapter),
         "no_unclear": aggregate(meetings, extract_no_unclear),
-        "note": "Adapter helps ambiguous lines; UNCLEAR gate reduces invented owners (trust), not raw F1.",
+        "adapter_decision": "optional",
+        "note": (
+            "On GreenLoop corpus, no_adapter >= full (slightly higher P/F1). "
+            "Do not claim the residual improves extract F1; keep it optional for gray-zone scoring. "
+            "UNCLEAR is the trust lever: removing it drops precision and lets more invented/vague owners through."
+        ),
     }
     (REPORTS / "ablation.json").write_text(json.dumps(ablation, indent=2), encoding="utf-8")
 

@@ -293,7 +293,7 @@ def extract_local_ml(transcript: str) -> ExtractResult:
     return ExtractResult(
         tasks=tasks,
         engine="local-ml-lora",
-        notes="Tiny-LoRA commitment adapter (gray-zone) + gazetteer/pattern NER + UNCLEAR + SHA-256 train seal.",
+        notes="TF-IDF + optional rank-8 residual (gray-zone; not a corpus F1 claim) + gazetteer/pattern NER + UNCLEAR + SHA-256 train seal.",
         llm_skipped=True,
         tier_summary={"engine": "local-ml-lora", "lines_scored": len(lines), "tasks": len(tasks)},
     )

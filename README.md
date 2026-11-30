@@ -31,13 +31,85 @@ Pitch PDF: [`pitch/FollowThrough_Pitch.pdf`](pitch/FollowThrough_Pitch.pdf)
 Consent → upload → local extract → UNCLEAR → human approve → Slack / outbox nudge → timeline scores.
 
 ```mermaid
-flowchart LR
-  UI[static UI] --> API[FastAPI]
-  API --> DB[(SQLite)]
-  API --> ML[Extract pipeline]
-  ML --> API
-  API --> Slack[Slack / outbox]
-  API --> Audit[SHA-256 audit chain]
+flowchart TB
+  subgraph Client["Client · static/"]
+    U1[Upload + consent]
+    U2[Admin approve / decline]
+    U3[Timeline + dual audit]
+  end
+
+  subgraph API["FastAPI · SQLAlchemy"]
+    H["/health · /api/ml/stats"]
+    M["/api/meetings · extract · approve"]
+    N["/api/slack/* · remind · respond"]
+    T["/api/timeline · train · eval"]
+  end
+
+  subgraph Ingest["Ingest"]
+    TXT[.txt / companion transcript]
+    AUD[audio → optional Whisper]
+    DEL[audio discarded after ingest]
+    SEAL[content_seal SHA-256]
+  end
+
+  subgraph ML["Local extract · no OpenAI on critical path"]
+    direction TB
+    L1[char TF-IDF + LogisticRegression]
+    L2[optional rank-8 residual · gray zone]
+    L3[n-gram phrase banks EN/AR/HI/RU]
+    L4[gazetteer + speaker spans]
+    FUS[Dempster-Shafer Noisy-OR fusion]
+    TH["threshold 0.75 · marker ≥0.55"]
+    XAI[XAI breakdown + verifier]
+    UNC{UNCLEAR?}
+    L1 --> FUS
+    L2 --> FUS
+    L3 --> FUS
+    L4 --> FUS
+    FUS --> TH --> XAI --> UNC
+  end
+
+  subgraph HITL["Human-in-the-loop"]
+    PRE[preview tasks]
+    AP[approve / edit owner]
+  end
+
+  subgraph Notify["Delivery"]
+    SL{Slack token?}
+    BOT[Slack bot / webhook]
+    OB[(local outbox fallback)]
+  end
+
+  subgraph Store["Persistence"]
+    DB[(SQLite · meetings · tasks · audit)]
+  end
+
+  subgraph Audit["Tamper-evident audit"]
+    CH[SHA-256 hash-chain append]
+    MK[Merkle tip fold]
+    LN[Slack lane + local lane]
+  end
+
+  subgraph Eval["Judge / CI"]
+    JE[scripts/judge_eval.py]
+    PT[pytest · GitHub Actions]
+    HL[held-out bank h07–h14]
+  end
+
+  Client --> API
+  API --> Ingest
+  Ingest --> SEAL --> ML
+  UNC -->|named owner| HITL
+  UNC -->|vague / hedge| HITL
+  HITL --> Notify
+  SL -->|yes| BOT
+  SL -->|no| OB
+  API --> Store
+  Ingest --> Audit
+  HITL --> Audit
+  Notify --> Audit
+  ML -.metrics.-> Eval
+  API --> H
 ```
 
 | Component | Role |
@@ -45,7 +117,7 @@ flowchart LR
 | **UI** | `static/` — Upload, Admin, Timeline, dual Audit |
 | **API** | FastAPI — meetings, approve, distribute, nudges · `GET /health` |
 | **DB** | SQLite / SQLAlchemy |
-| **Extract** | TF-IDF + rank-8 residual + spans + UNCLEAR |
+| **Extract** | TF-IDF + optional rank-8 residual + DS fusion + spans + UNCLEAR |
 | **Slack** | Bot/webhook **or** local outbox if token missing |
 | **Audit** | SHA-256 hash-chain + Merkle tip |
 
@@ -79,7 +151,7 @@ curl -s http://127.0.0.1:8765/health   # ok even with no Slack token
 
 ## 3. AI / data (mandatory)
 
-**Q&A — “Is this LoRA?”** *A low-rank adapter on a frozen classical model — same math family as LoRA, CPU-first. Not a 7B LLM LoRA.*
+**Q&A — “Is this LoRA?”** *Optional low-rank residual on a frozen classical model — same math family as LoRA, CPU-first. Not a 7B LLM LoRA. On our GreenLoop corpus it is **not** an F1 win (see ablation).*
 
 Shipped path: score lines → **threshold 0.75** (marker carve-out ≥0.55) → speaker/gazetteer spans → fusion → UNCLEAR → approve. Audio discarded after ingest.
 
@@ -130,11 +202,11 @@ Source: [`ml/reports/ablation.json`](ml/reports/ablation.json)
 
 | Variant | Precision | F1 | Owner acc |
 |---|---:|---:|---:|
-| Full | 0.59 | 0.74 | 0.95 |
-| No adapter | 0.63 | 0.76 | 1.00 |
+| Full (adapter on) | 0.59 | 0.74 | 0.95 |
+| **No adapter** | **0.63** | **0.76** | **1.00** |
 | No UNCLEAR flags | 0.54 | 0.71 | 0.95 |
 
-Adapter is for gray-zone lines; **UNCLEAR is the trust lever** (not a cosmetics F1 bump). Human approve stays mandatory either way.
+**Decision (honest):** on this corpus, **no adapter ≥ full**. We do **not** claim the residual improves extract F1. It stays **optional** (gray-zone logit tweak; can be off with no trust loss). The ablation that matters for judges is **UNCLEAR**: removing it drops precision **0.59 → 0.54** and lets more invented / vague owners through. Human approve stays mandatory either way.
 
 ### Held-out bank (8 meetings, mixed styles) — *small-sample indicative*
 Source: [`ml/reports/heldout_bank_eval.json`](ml/reports/heldout_bank_eval.json) · files in `sample_data/timeline/heldout_bank/`  
@@ -158,7 +230,7 @@ Source: [`ml/reports/trust_metrics.json`](ml/reports/trust_metrics.json)
 EN · HI+EN · AR · RU+EN under `sample_data/meeting_*.txt` · `pytest -q` → **165** tests.
 
 ### Limitations
-Team-authored gold + TTS; corpus macro-P still **~0.59** (M05 status chatter); adapter test split is 20 rows; held-out bank is still small; regex wins raw P/R without trust gates.
+Team-authored gold + TTS; corpus macro-P still **~0.59** (M05 status chatter); optional adapter does not win corpus F1 (see ablation); adapter unit split is 20 rows; held-out bank is still small; regex wins raw P/R without trust gates.
 
 ---
 
