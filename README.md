@@ -28,7 +28,30 @@ We do **not** invent “$130M” or global “&lt;50% completion” stats. We me
 
 ---
 
-## Quick demo (judge path)
+## 2. Solution & architecture
+
+Consent → upload → local extract → UNCLEAR gaps → human approve → Slack distribute / nudge → timeline scores. Optional outreach drafts are secondary.
+
+```mermaid
+flowchart LR
+  UI[static UI] --> API[FastAPI]
+  API --> DB[(SQLite)]
+  API --> ML[Extract pipeline]
+  ML --> API
+  API --> Slack[Slack / outbox]
+  API --> Audit[SHA-256 audit chain]
+```
+
+| Component | Role |
+|---|---|
+| **UI** | `static/` — Upload, Admin flowchart, Timeline, dual Audit |
+| **API** | FastAPI (`app/main.py`) — meetings, approve, distribute, nudges |
+| **DB** | SQLite via SQLAlchemy — meetings, tasks, audit events |
+| **Extract** | Local TF-IDF + rank-8 residual + spans + UNCLEAR (`app/services/ml/`) |
+| **Slack** | Bot / webhook or local outbox if no token |
+| **Audit** | SHA-256 hash-chain + Merkle tip on ingest → extract → approve |
+
+### Quick demo
 
 ```bash
 git clone https://github.com/Shreeya1-pixel/hah26-lucifer.git
@@ -51,19 +74,12 @@ pip install -r requirements.txt && cp .env.example .env && ./run.sh
   <img src="pitch/img/ui_audit.png" alt="Audit UI" width="260" />
 </p>
 
-**Live Slack** (task DM + optional outreach drafts — outreach is secondary; don’t lead the demo with it)
+**Live Slack** (team-captured screenshots of our workspace; Slack UI © Slack Technologies — fair-use demo evidence. Outreach is secondary; don’t lead the demo with it.)
 
 <p align="center">
   <img src="pitch/img/slack_task_priya.jpg" alt="Slack task to Priya with Accept/Done" width="420" />
   <img src="pitch/img/slack_outreach.jpg" alt="Slack outreach drafts in channel" width="420" />
 </p>
-
-```mermaid
-flowchart LR
-  A[Consent] --> B[Upload] --> C[Local extract] --> D{UNCLEAR?}
-  D -->|yes| E[Edit] --> F[Approve]
-  D -->|no| F --> G[Slack] --> H[Nudge/scores]
-```
 
 ---
 
@@ -127,13 +143,23 @@ Team-authored gold + TTS audio; precision &lt; recall; AR owner acc 0.50 on M03;
 
 ---
 
-## 4. Datasets / libs / APIs
+## 4. Datasets / libs / APIs (credit & licenses)
 
-| Asset | Role |
-|---|---|
-| `ml/data/intent_*.csv`, `ml/models/*`, `ml/reports/*` | Train artifacts + live metrics |
-| `sample_data/timeline/*`, `demo_audio/*`, `members.json`, `vendors.csv` | Corpus, demo audio, roster, outreach CSV |
-| scikit-learn · numpy · FastAPI · Slack API | Runtime (tokens only in `.env`, never committed) |
+| Asset | Role | License / credit |
+|---|---|---|
+| `ml/data/intent_*.csv`, timeline + gold JSON, `meeting_*.txt`, `vendors.csv` | Train / eval / demo text | **Team-authored** (Hack After Hours 2026) |
+| `sample_data/demo_audio/*` | Judge-reproducible EN+AR demo | Team-authored TTS + companion transcript |
+| `ml/models/*`, `ml/reports/*` | Trained artifacts + live metrics | Generated in-repo during the event |
+| scikit-learn | Classifiers / TF-IDF | [BSD-3-Clause](https://github.com/scikit-learn/scikit-learn/blob/main/COPYING) |
+| NumPy | Arrays for residual adapter | [BSD-3-Clause](https://github.com/numpy/numpy/blob/main/LICENSE.txt) |
+| FastAPI | HTTP API | [MIT](https://github.com/tiangolo/fastapi/blob/master/LICENSE) |
+| SQLAlchemy | ORM / SQLite | [MIT](https://github.com/sqlalchemy/sqlalchemy/blob/main/LICENSE) |
+| Uvicorn | ASGI server | [BSD-3-Clause](https://github.com/Kludex/uvicorn/blob/master/LICENSE.md) |
+| pytest | Tests | [MIT](https://github.com/pytest-dev/pytest/blob/main/LICENSE) |
+| Slack Web API / webhooks | Delivery | Use under [Slack API Terms of Service](https://slack.com/terms-of-service/api); tokens only in `.env` |
+| `pitch/img/ui_*.png` | Product UI screenshots | Team-authored (our localhost app) |
+| `pitch/img/slack_*.jpg` | Slack integration evidence | Team-captured; Slack client UI © Slack Technologies, L.L.C. — used only as demo documentation |
+| `pitch/FollowThrough_Pitch.pdf` | Pitch deck | Team-authored |
 
 Secondary notes (GTM / outreach APIs): [`docs/GTM_AND_OUTREACH.md`](docs/GTM_AND_OUTREACH.md) — not the 3-minute demo.
 
