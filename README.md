@@ -7,7 +7,7 @@
 
 > Notes tools stop at the transcript. FollowThrough extracts owned tasks (local ML), keeps **UNCLEAR** when unsure, gets human approve, then Slack-nudges until work lands.
 
-Pitch PDF: [`pitch/FollowThrough_Pitch.pdf`](pitch/FollowThrough_Pitch.pdf)
+**Pitch:** [FollowThrough_Pitch.pdf](pitch/FollowThrough_Pitch.pdf) · [open on GitHub](https://github.com/Shreeya1-pixel/hah26-lucifer/blob/main/pitch/FollowThrough_Pitch.pdf)
 
 **Originality:** Extract, hash-chain, and adapter code were **written during the event window**. Where a design idea existed earlier, it was **re-implemented from scratch here**.
 
@@ -276,5 +276,5 @@ GTM notes: [`docs/GTM_AND_OUTREACH.md`](docs/GTM_AND_OUTREACH.md) (not the 3-min
 ## Rules / compliance
 
 - Event-window history · no secrets in git · CI on push  
-- Pitch PDF in [`pitch/`](pitch/)  
+- Pitch PDF: [`pitch/FollowThrough_Pitch.pdf`](pitch/FollowThrough_Pitch.pdf)  
 - Add organizers as GitHub collaborators: https://github.com/Shreeya1-pixel/hah26-lucifer  
