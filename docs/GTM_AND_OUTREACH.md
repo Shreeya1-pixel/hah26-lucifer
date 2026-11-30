@@ -2,26 +2,28 @@
 
 Keep this out of the 3-minute demo. Core story is: consent → extract → approve → Slack follow-through.
 
-## Beachhead
+## Target market (implementation)
 
 | Segment | Why | Reach |
 |---|---|---|
-| Dubai / GCC startups (10–80) on Slack | EN+AR standups; status chase | Founder communities · accelerator intros |
-| CIS-facing / bilingual pods | RU+EN meetings | Same pilot pack; `meeting_ru_en.txt` |
-| Campus / climate teams | Site + deck without a PM | Alumni · GreenLoop-style demo |
+| **College / university / school clubs** | Meetings assign deck, site, outreach — owners forget | ACM chapters · robotics · E-Cell · fest committees · WhatsApp/Slack student groups |
+| **Campus initiative teams** | Sustainability / green campus / event ops without a PM | Faculty advisor intros · student government · hackathon alumni |
+| **Early startups (≈5–30 people)** | Standups create work; founders still chase status | Campus incubators · accelerator cohorts · founder Slack communities |
+
+Beachhead order: **one student club pilot** → case study → **one startup pilot** → paid team seats.
 
 ## 90-day sketch
 
 | Week | Build | Sell | Metric |
 |---|---|---|---|
-| 0–2 | AR owner harden; Slack OAuth polish | 3 live demos | Time-to-approve |
-| 3–4 | Calendar deadlines | 1 design partner pilot | Nudge → accept |
+| 0–2 | AR owner harden; Slack OAuth polish | Demo to 2–3 campus clubs | Time-to-approve |
+| 3–4 | Calendar deadlines | 1 club or startup signed (2-week pilot) | Nudge → accept |
 | 5–8 | Weekly digest | Case study (consent) | % tasks done ≤7 days vs baseline |
-| 9–12 | Dialect notes | Paid conversion | Publish partner delta only |
+| 9–12 | Dialect notes | Second pilot + paid conversion | Publish partner delta only |
 
 ## Outreach API (optional helper)
 
-When a meeting task is “contact N vendors”:
+When a meeting task is “contact N vendors” (startup) or “message 50 sponsors” (fest club):
 
 | Step | Endpoint |
 |---|---|

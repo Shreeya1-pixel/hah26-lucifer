@@ -22,9 +22,9 @@ Pitch PDF: [`pitch/FollowThrough_Pitch.pdf`](pitch/FollowThrough_Pitch.pdf)
 
 We do **not** invent “$130M” or global “&lt;50% completion” stats. We measure **7-day task completion** in-product vs a partner baseline.
 
-**User:** Slack-native Dubai/GCC teams (EN+AR, also HI+EN / RU+EN) who leave syncs with “agreed” owners and no follow-through.
+**User:** Early-stage **startups** and **college / university / school clubs** that run meetings on Slack (or Discord-adjacent workflows) in EN · AR · HI+EN · RU+EN — lots of “we agreed,” little follow-through.
 
-**Wedge:** consent-first upload · UNCLEAR/no invent · local CPU extract · multilingual fixtures.
+**Wedge:** consent-first upload · UNCLEAR/no invent · local CPU extract · multilingual fixtures · fits a student club or 5–30 person startup without a PM.
 
 ---
 
@@ -147,8 +147,15 @@ Secondary notes (GTM / outreach APIs): [`docs/GTM_AND_OUTREACH.md`](docs/GTM_AND
 | Neelima Reddy | Backend · Slack · delivery |
 | Jannat Chhabra | UI / Admin · Timeline · demo |
 
-**90 days:** one design partner → measure **% tasks done ≤7 days** vs their baseline (publish only that delta).  
-**Customers:** GCC Slack startups · bilingual pods · campus initiative teams.
+**Target market (implementation focus)**
+
+| Segment | Why they buy | First design partners |
+|---|---|---|
+| **Student clubs** (college / university / school) | Hackathons, events, deck+site owners vanish after the meeting | ACM / robotics / sustainability / entrepreneurship clubs |
+| **Campus initiative teams** | Green campus, fest ops, chapter boards — no full-time PM | Faculty advisors + student leads on Slack |
+| **Early startups (≈5–30)** | Standups create tasks; founders still chase status | Accelerator / incubator cohorts, campus spinouts |
+
+**90 days:** one club **or** one startup pilot → measure **% tasks done ≤7 days** vs their baseline (publish only that delta).
 
 ---
 
